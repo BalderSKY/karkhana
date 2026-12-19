@@ -14,10 +14,10 @@
   "base": "main",
   "branch": "factory/446-function-contracts-builder-writes-requir",
   "stage": "needs-human",
-  "prevStage": "grill",
-  "waitingFor": "plan",
-  "blockedReason": "Plan review: read spec.md and approve it, or give feedback, before any code is written.",
-  "round": 1,
+  "prevStage": "approve",
+  "waitingFor": "approval",
+  "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agents/factory-reviewer-qa.md, .claude/agents/factory-spec.md. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/447",
+  "round": 2,
   "specRound": 3,
   "createdAt": "2026-12-19T07:41:51.159Z",
   "history": [
@@ -60,6 +60,50 @@
       "stage": "needs-human",
       "at": "2026-12-19T08:23:17.610Z",
       "note": "Plan review: read spec.md and approve it, or give feedback, before any code is written."
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-19T15:17:44.314Z",
+      "note": "plan approved by human"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-19T15:45:09.319Z"
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-19T15:45:10.797Z",
+      "note": "gate failed (1)"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-19T15:51:02.191Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-19T15:51:03.831Z"
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-19T15:52:44.463Z",
+      "note": "rework after review: simplification"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-19T15:58:21.802Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-19T15:58:23.557Z"
+    },
+    {
+      "stage": "approve",
+      "at": "2026-12-19T15:59:21.650Z"
+    },
+    {
+      "stage": "needs-human",
+      "at": "2026-12-19T15:59:24.173Z",
+      "note": "Approval needed: Auto-merge is turned off. Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agents/factory-reviewer-qa.md, .claude/agents/factory-spec.md. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/447"
     }
   ],
   "reviewers": [
@@ -78,10 +122,160 @@
     {
       "name": "architecture",
       "model": "sonnet"
+    },
+    {
+      "name": "simplification",
+      "model": "sonnet"
     }
   ],
-  "verdicts": {},
-  "gateFailures": 0,
+  "verdicts": {
+    "1": {
+      "security": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:51:52.220Z",
+        "summary": "No exploitable path: the gate check reads branch text safely, runs under main's config and fails closed; no dependencies were added.",
+        "commit": "244023b026a1ff5a74bc41c16a95a5e6c144e098"
+      },
+      "simplification": {
+        "verdict": "fail",
+        "at": "2026-12-19T15:51:59.534Z",
+        "summary": "Major: local 'strings' helper duplicates existing stringList in spec-checks.mjs; otherwise the diff is lean for its size",
+        "commit": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+        "repeated": []
+      },
+      "qa": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:52:07.152Z",
+        "summary": "All 24 criteria are tested with real assertions, probes behave as specified, and no lowered bar was found",
+        "commit": "244023b026a1ff5a74bc41c16a95a5e6c144e098"
+      },
+      "architecture": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:52:11.899Z",
+        "summary": "Follows design.md: pure contracts module wired into runGate outside scanDiff, main-config only, no cycles; four small departures noted as minor",
+        "commit": "244023b026a1ff5a74bc41c16a95a5e6c144e098"
+      },
+      "code": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:52:43.579Z",
+        "summary": "Contract check is pure, fits the core pattern and matches spec and pr.md; no blocker or major findings.",
+        "commit": "244023b026a1ff5a74bc41c16a95a5e6c144e098"
+      }
+    },
+    "2": {
+      "simplification": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:59:03.468Z",
+        "summary": "round-1 duplicate helper replaced by stringList; no new findings",
+        "commit": "0d5ea457ed873799f48a25a756df7c827aaf5860"
+      },
+      "security": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:59:08.471Z",
+        "summary": "Round 2 delta swaps a local helper for the equivalent stringList; no new trust path, no findings",
+        "commit": "0d5ea457ed873799f48a25a756df7c827aaf5860"
+      },
+      "architecture": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:59:15.229Z",
+        "summary": "Round 2 delta only reuses stringList in contracts.mjs; no boundary, dependency or invariant change; round 1 pass stands",
+        "commit": "0d5ea457ed873799f48a25a756df7c827aaf5860"
+      },
+      "qa": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:59:15.518Z",
+        "summary": "Round 2 delta is a safe helper-reuse refactor; tests pass and no QA findings",
+        "commit": "0d5ea457ed873799f48a25a756df7c827aaf5860"
+      },
+      "code": {
+        "verdict": "pass",
+        "at": "2026-12-19T15:59:15.842Z",
+        "summary": "Round 2 delta only swaps the local helper for the existing stringList; no findings",
+        "commit": "0d5ea457ed873799f48a25a756df7c827aaf5860"
+      }
+    }
+  },
+  "panels": {
+    "1": {
+      "reviewers": [
+        "code",
+        "qa",
+        "security",
+        "architecture",
+        "simplification"
+      ],
+      "rule": "full",
+      "reason": "a normal round",
+      "beyond": [],
+      "ranges": {
+        "code": {
+          "from": null,
+          "to": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "rule": "first-review"
+        },
+        "qa": {
+          "from": null,
+          "to": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "rule": "first-review"
+        },
+        "security": {
+          "from": null,
+          "to": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "rule": "first-review"
+        },
+        "architecture": {
+          "from": null,
+          "to": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "rule": "first-review"
+        },
+        "simplification": {
+          "from": null,
+          "to": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "rule": "first-review"
+        }
+      }
+    },
+    "2": {
+      "reviewers": [
+        "code",
+        "qa",
+        "security",
+        "architecture",
+        "simplification"
+      ],
+      "rule": "full",
+      "reason": "a normal round",
+      "beyond": [],
+      "ranges": {
+        "code": {
+          "from": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "to": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+          "rule": "delta"
+        },
+        "qa": {
+          "from": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "to": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+          "rule": "delta"
+        },
+        "security": {
+          "from": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "to": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+          "rule": "delta"
+        },
+        "architecture": {
+          "from": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "to": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+          "rule": "delta"
+        },
+        "simplification": {
+          "from": "244023b026a1ff5a74bc41c16a95a5e6c144e098",
+          "to": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+          "rule": "delta"
+        }
+      }
+    }
+  },
+  "gateFailures": 1,
   "mistakes": [
     {
       "stage": "spec",
@@ -96,6 +290,50 @@
       "detail": "All 7 round-1 gaps closed; 2 new: the eslint-directive Assumption's workaround breaks the directive (skip // lines in the AC7 walk-up), and docs/how-it-works.md:72 gate step has no row",
       "round": 1,
       "at": "2026-12-19T08:20:32.839Z"
+    },
+    {
+      "stage": "build",
+      "kind": "gate-failure",
+      "detail": "The slop and secrets scan found blocking problems (listed below). Fix the cause; do not suppress checks, skip tests, or commit credentials.",
+      "round": 1,
+      "at": "2026-12-19T15:45:10.797Z"
+    },
+    {
+      "stage": "build",
+      "kind": "review-fail:simplification",
+      "detail": "Major: local 'strings' helper duplicates existing stringList in spec-checks.mjs; otherwise the diff is lean for its size",
+      "round": 1,
+      "at": "2026-12-19T15:51:59.534Z"
     }
-  ]
+  ],
+  "approval": {
+    "decidedBy": "code",
+    "recommendation": null,
+    "reason": "",
+    "escalations": [
+      "Auto-merge is turned off",
+      "Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agents/factory-reviewer-qa.md, .claude/agents/factory-spec.md"
+    ],
+    "round": 2,
+    "at": "2026-12-19T15:59:22.545Z"
+  },
+  "planApproved": true,
+  "pr": {
+    "number": 447,
+    "url": "https://github.com/cbeeswax/karkhana/pull/447"
+  },
+  "lastGate": {
+    "round": 2,
+    "head": "0d5ea457ed873799f48a25a756df7c827aaf5860",
+    "base": "be208fa92ae01eb2d94eb92fdac03f30470d59e0",
+    "checks": [
+      {
+        "set": "main",
+        "cmd": "npm test",
+        "pass": true,
+        "code": 0,
+        "ms": 279648
+      }
+    ]
+  }
 }
