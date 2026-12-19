@@ -1,6 +1,6 @@
 ## Job 446-function-contracts-builder-writes-requir: Function contracts: builder writes Requires/Ensures on functions that matter, and the factory checks them
 
-**Stage:** needs-human | **Kind:** feature | **Risk:** medium | **Spec rounds:** 3 | **Review rounds:** 2 | **Gate failures:** 1
+**Stage:** merged | **Kind:** feature | **Risk:** medium | **Spec rounds:** 3 | **Review rounds:** 2 | **Gate failures:** 1
 
 ### Timeline
 
@@ -23,6 +23,7 @@
 - 2026-12-19T15:58:23.557Z review
 - 2026-12-19T15:59:21.650Z approve
 - 2026-12-19T15:59:24.173Z needs-human: Approval needed: Auto-merge is turned off. Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agent…
+- 2026-12-19T16:09:59.931Z merged: merged by human
 
 ### Last gate on 0d5ea45
 
@@ -33,7 +34,7 @@
 - Round 1: security pass, simplification fail, qa pass, architecture pass, code pass
 - Round 2: simplification pass, security pass, architecture pass, qa pass, code pass
 
-**Decided:** approval decided by code; plan approved by a human
+**Decided:** approval decided by code; plan approved by a human; merged by human
 
 **Record:** https://github.com/cbeeswax/karkhana/tree/factory-records/jobs/446-function-contracts-builder-writes-requir
 

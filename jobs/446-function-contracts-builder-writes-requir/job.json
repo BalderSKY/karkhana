@@ -13,8 +13,8 @@
   ],
   "base": "main",
   "branch": "factory/446-function-contracts-builder-writes-requir",
-  "stage": "needs-human",
-  "prevStage": "approve",
+  "stage": "merged",
+  "prevStage": "needs-human",
   "waitingFor": "approval",
   "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agents/factory-reviewer-qa.md, .claude/agents/factory-spec.md. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/447",
   "round": 2,
@@ -104,6 +104,11 @@
       "stage": "needs-human",
       "at": "2026-12-19T15:59:24.173Z",
       "note": "Approval needed: Auto-merge is turned off. Touches protected paths: .claude/agents/factory-builder.md, .claude/agents/factory-reviewer-code.md, .claude/agents/factory-reviewer-doubt.md, .claude/agents/factory-reviewer-qa.md, .claude/agents/factory-spec.md. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/447"
+    },
+    {
+      "stage": "merged",
+      "at": "2026-12-19T16:09:59.931Z",
+      "note": "merged by human"
     }
   ],
   "reviewers": [
@@ -318,6 +323,8 @@
     "at": "2026-12-19T15:59:22.545Z"
   },
   "planApproved": true,
+  "mergedBy": "human",
+  "filesChanged": 35,
   "pr": {
     "number": 447,
     "url": "https://github.com/cbeeswax/karkhana/pull/447"
