@@ -14,11 +14,11 @@ An agentic software factory: tickets go in, and reviewed pull requests come out.
 
 ![Work from GitHub issues, Sentry errors, inbox notes or any command goes through intake, spec, build, GATE, reviews, approve and ship. The spec check sends gaps back to spec; fails from GATE and reviews go back to the builder. A human can reject at intake, answers questions and approves the plan at the spec check, and approves at approve when risk, protected paths or a spot-check say so.](docs/images/factory-line.png)
 
-Design and the spec check run only when a job's plan needs them. The full flowchart, with every stop for a person, is in [How it works](docs/how-it-works.md).
+Design and the spec check run only when a job's plan needs them; the full flowchart is in [How it works](docs/how-it-works.md).
 
 - **Intake** reads the issue against the codebase, decides whether it is worth building, rates the risk and picks the job's plan; a request that is too big is split into tickets. [More](docs/how-it-works.md#what-it-does)
 - **Design, spec and spec check** work out how the change fits, write testable acceptance criteria, and grill the spec for gaps before any code is written. [More](docs/how-it-works.md#what-it-does)
-- **Build and gate**: an agent builds test-first in its own worktree, then a script with no agent runs your checks and scans the diff for lowered bars and credentials. [More](docs/how-it-works.md#what-makes-this-more-than-a-prompt)
+- **Build and gate**: an agent builds test-first in its own worktree, then a script with no agent runs your checks, scans the diff for lowered bars and credentials, and checks that changed exported JavaScript and TypeScript functions carry a contract. [More](docs/how-it-works.md#what-makes-this-more-than-a-prompt)
 - **Reviews and approve**: reviewers matched to the job's risk read the diff in parallel, and an approver recommends merge or a person, unless a rule already needs a person. [More](docs/how-it-works.md#what-it-does)
 - **Base check and merge**: before any merge, the job's branch is checked again against the latest base branch. [More](docs/how-it-works.md#what-it-does)
 - **The human stops and learn**: a person answers open questions, approves plans that are hard to reverse or hit a design trigger and approves merges; whatever went wrong becomes a lesson in the briefs of later jobs. [More](docs/how-it-works.md#what-it-does)
@@ -55,7 +55,7 @@ Then:
 
 1. Set `checks` in `factory/factory.config.json` to the commands that prove a build is good ([Checks](docs/configuration.md#checks)). A project a [stack preset](docs/configuration.md#stack-presets) recognises starts with them filled: review them instead.
 2. Commit the new files.
-3. Add the `factory` label to an issue. Only labelled issues are ever picked up, unless you turn on the backlog planner (`planner.enabled`), which labels one eligible issue at a time.
+3. Add the `factory` label to an issue. Only labelled issues are picked up, unless you turn on the backlog planner (`planner.enabled`), which labels one eligible issue at a time.
 4. Start Claude Code or GitHub Copilot in the project and type `/factory run`.
 
 ## Safe by default
@@ -94,7 +94,7 @@ The full table of commands, how to keep the factory running unattended, and how 
 
 ## Benchmark
 
-Planted problems detected: 241 of 243; false positives: 0 of 192; replay findings: 1
+Planted problems detected: 244 of 246; false positives: 0 of 196; replay findings: 1
 
 It scores how well the gate, the approval rules and the base check catch planted problems and leave clean work alone, not the quality of the software the factory builds. The full results are in [bench/SCORECARD.md](bench/SCORECARD.md), and what it measures in [docs/production.md](docs/production.md#the-benchmark).
 
