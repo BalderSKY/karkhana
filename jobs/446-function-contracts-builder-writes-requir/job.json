@@ -1,0 +1,101 @@
+{
+  "recordVersion": 1,
+  "id": "446-function-contracts-builder-writes-requir",
+  "issue": 446,
+  "url": "https://github.com/cbeeswax/karkhana/issues/446",
+  "title": "Function contracts: builder writes Requires/Ensures on functions that matter, and the factory checks them",
+  "type": "feature",
+  "risk": "medium",
+  "pain": "high",
+  "surfaces": [
+    "logic",
+    "docs"
+  ],
+  "base": "main",
+  "branch": "factory/446-function-contracts-builder-writes-requir",
+  "stage": "needs-human",
+  "prevStage": "grill",
+  "waitingFor": "plan",
+  "blockedReason": "Plan review: read spec.md and approve it, or give feedback, before any code is written.",
+  "round": 1,
+  "specRound": 3,
+  "createdAt": "2026-12-19T07:41:51.159Z",
+  "history": [
+    {
+      "stage": "intake",
+      "at": "2026-12-19T07:41:51.159Z"
+    },
+    {
+      "stage": "design",
+      "at": "2026-12-19T07:43:42.875Z",
+      "note": "Not implemented yet; accept narrowed to skill + agent rules + JS/TS gate check + contracts config + bench case; C#/Python gate parsing cut as one follow-up; AC id format and bench replay floor need settling in the spec"
+    },
+    {
+      "stage": "spec",
+      "at": "2026-12-19T07:48:12.056Z"
+    },
+    {
+      "stage": "grill",
+      "at": "2026-12-19T08:09:15.343Z"
+    },
+    {
+      "stage": "spec",
+      "at": "2026-12-19T08:16:32.736Z",
+      "note": "spec has gaps: see grill-1.md"
+    },
+    {
+      "stage": "grill",
+      "at": "2026-12-19T08:18:12.938Z"
+    },
+    {
+      "stage": "spec",
+      "at": "2026-12-19T08:20:32.843Z",
+      "note": "factory accepted the recommended answers"
+    },
+    {
+      "stage": "grill",
+      "at": "2026-12-19T08:21:40.038Z"
+    },
+    {
+      "stage": "needs-human",
+      "at": "2026-12-19T08:23:17.610Z",
+      "note": "Plan review: read spec.md and approve it, or give feedback, before any code is written."
+    }
+  ],
+  "reviewers": [
+    {
+      "name": "code",
+      "model": "sonnet"
+    },
+    {
+      "name": "qa",
+      "model": "sonnet"
+    },
+    {
+      "name": "security",
+      "model": "sonnet"
+    },
+    {
+      "name": "architecture",
+      "model": "sonnet"
+    }
+  ],
+  "verdicts": {},
+  "gateFailures": 0,
+  "mistakes": [
+    {
+      "stage": "spec",
+      "kind": "spec-gap",
+      "detail": "7 gaps, none for a human: AC7's doc-block start misreads glob text in JSDoc (changes the rule); the BUILDER_CONTRACTS backticked all breaks the skills test; two renderBrief tests and README.md:21 missing from the change lists; a null slop glob throws; two hostile growth inputs; two wording holes",
+      "round": 1,
+      "at": "2026-12-19T08:16:32.736Z"
+    },
+    {
+      "stage": "spec",
+      "kind": "spec-gap",
+      "detail": "All 7 round-1 gaps closed; 2 new: the eslint-directive Assumption's workaround breaks the directive (skip // lines in the AC7 walk-up), and docs/how-it-works.md:72 gate step has no row",
+      "round": 1,
+      "at": "2026-12-19T08:20:32.839Z"
+    }
+  ]
+}
