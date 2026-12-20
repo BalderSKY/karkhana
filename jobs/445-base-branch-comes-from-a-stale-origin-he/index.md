@@ -1,6 +1,6 @@
 ## Job 445-base-branch-comes-from-a-stale-origin-he: Base branch comes from a stale origin/HEAD after the remote's default branch changes
 
-**Stage:** needs-human | **Kind:** bug | **Risk:** medium | **Spec rounds:** 1 | **Review rounds:** 1 | **Gate failures:** 0
+**Stage:** merged | **Kind:** bug | **Risk:** medium | **Spec rounds:** 1 | **Review rounds:** 1 | **Gate failures:** 0
 
 ### Timeline
 
@@ -12,6 +12,7 @@
 - 2026-12-20T05:25:01.780Z review
 - 2026-12-20T05:26:28.321Z approve
 - 2026-12-20T05:26:30.663Z needs-human: Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs. The approver did not …
+- 2026-12-20T05:36:56.364Z merged: merged by human
 
 ### Last gate on 8fce6b9
 
@@ -21,7 +22,7 @@
 
 - Round 1: security pass, code pass, qa pass
 
-**Decided:** approval decided by code
+**Decided:** approval decided by code; merged by human
 
 **Record:** https://github.com/cbeeswax/karkhana/tree/factory-records/jobs/445-base-branch-comes-from-a-stale-origin-he
 

@@ -13,8 +13,8 @@
   ],
   "base": "main",
   "branch": "factory/445-base-branch-comes-from-a-stale-origin-he",
-  "stage": "needs-human",
-  "prevStage": "approve",
+  "stage": "merged",
+  "prevStage": "needs-human",
   "waitingFor": "approval",
   "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/451",
   "round": 1,
@@ -54,6 +54,11 @@
       "stage": "needs-human",
       "at": "2026-12-20T05:26:30.663Z",
       "note": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/451"
+    },
+    {
+      "stage": "merged",
+      "at": "2026-12-20T05:36:56.364Z",
+      "note": "merged by human"
     }
   ],
   "reviewers": [
@@ -134,6 +139,8 @@
     "round": 1,
     "at": "2026-12-20T05:26:29.279Z"
   },
+  "mergedBy": "human",
+  "filesChanged": 14,
   "pr": {
     "number": 451,
     "url": "https://github.com/cbeeswax/karkhana/pull/451"
