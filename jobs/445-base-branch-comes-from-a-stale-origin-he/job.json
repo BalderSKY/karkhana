@@ -1,0 +1,155 @@
+{
+  "recordVersion": 1,
+  "id": "445-base-branch-comes-from-a-stale-origin-he",
+  "issue": 445,
+  "url": "https://github.com/cbeeswax/karkhana/issues/445",
+  "title": "Base branch comes from a stale origin/HEAD after the remote's default branch changes",
+  "type": "bug",
+  "risk": "medium",
+  "pain": "low",
+  "surfaces": [
+    "logic",
+    "docs"
+  ],
+  "base": "main",
+  "branch": "factory/445-base-branch-comes-from-a-stale-origin-he",
+  "stage": "needs-human",
+  "prevStage": "approve",
+  "waitingFor": "approval",
+  "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/451",
+  "round": 1,
+  "specRound": 1,
+  "createdAt": "2026-12-20T04:46:28.261Z",
+  "history": [
+    {
+      "stage": "intake",
+      "at": "2026-12-20T04:46:28.261Z"
+    },
+    {
+      "stage": "spec",
+      "at": "2026-12-20T04:47:26.822Z",
+      "note": "Confirmed: baseBranch() in job.mjs and release.mjs trusts the local origin/HEAD and never asks the code host; fix asks the host first on GitHub, GitLab and Azure, falls back to origin/HEAD, and notes a mismatch"
+    },
+    {
+      "stage": "grill",
+      "at": "2026-12-20T04:55:06.888Z"
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-20T04:58:11.293Z"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-20T05:13:07.007Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-20T05:25:01.780Z"
+    },
+    {
+      "stage": "approve",
+      "at": "2026-12-20T05:26:28.321Z"
+    },
+    {
+      "stage": "needs-human",
+      "at": "2026-12-20T05:26:30.663Z",
+      "note": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/451"
+    }
+  ],
+  "reviewers": [
+    {
+      "name": "code",
+      "model": "sonnet"
+    },
+    {
+      "name": "qa",
+      "model": "sonnet"
+    },
+    {
+      "name": "security",
+      "model": "sonnet"
+    }
+  ],
+  "verdicts": {
+    "1": {
+      "security": {
+        "verdict": "pass",
+        "at": "2026-12-20T05:25:43.154Z",
+        "summary": "Host branch answer is allowlist-validated before git fetch and output, argv-array only, all failures fall back; no exploitable path",
+        "commit": "8fce6b9b0598b2b5f9966c3165873ff6268830be"
+      },
+      "code": {
+        "verdict": "pass",
+        "at": "2026-12-20T05:25:47.639Z",
+        "summary": "Shared baseBranchOf matches the spec; gate record valid; only minor notes",
+        "commit": "8fce6b9b0598b2b5f9966c3165873ff6268830be"
+      },
+      "qa": {
+        "verdict": "pass",
+        "at": "2026-12-20T05:26:22.909Z",
+        "summary": "All ACs proven by behavioural tests; gate record holds; no defects found",
+        "commit": "8fce6b9b0598b2b5f9966c3165873ff6268830be"
+      }
+    }
+  },
+  "panels": {
+    "1": {
+      "reviewers": [
+        "code",
+        "qa",
+        "security"
+      ],
+      "rule": "full",
+      "reason": "a normal round",
+      "beyond": [],
+      "ranges": {
+        "code": {
+          "from": null,
+          "to": "8fce6b9b0598b2b5f9966c3165873ff6268830be",
+          "rule": "first-review"
+        },
+        "qa": {
+          "from": null,
+          "to": "8fce6b9b0598b2b5f9966c3165873ff6268830be",
+          "rule": "first-review"
+        },
+        "security": {
+          "from": null,
+          "to": "8fce6b9b0598b2b5f9966c3165873ff6268830be",
+          "rule": "first-review"
+        }
+      }
+    }
+  },
+  "gateFailures": 0,
+  "mistakes": [],
+  "approval": {
+    "decidedBy": "code",
+    "recommendation": null,
+    "reason": "",
+    "escalations": [
+      "Auto-merge is turned off",
+      "Touches protected paths: factory/DESIGN.md, factory/bin/job.mjs, factory/bin/release.mjs, factory/lib/azure.mjs, factory/lib/core.mjs"
+    ],
+    "round": 1,
+    "at": "2026-12-20T05:26:29.279Z"
+  },
+  "pr": {
+    "number": 451,
+    "url": "https://github.com/cbeeswax/karkhana/pull/451"
+  },
+  "lastGate": {
+    "round": 1,
+    "head": "8fce6b9b0598b2b5f9966c3165873ff6268830be",
+    "base": "27ac20d1e0330fd5fbc10a7ebc1c52ac63dc29a0",
+    "checks": [
+      {
+        "set": "main",
+        "cmd": "npm test",
+        "pass": true,
+        "code": 0,
+        "ms": 328480
+      }
+    ]
+  }
+}
