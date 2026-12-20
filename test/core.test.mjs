@@ -92,6 +92,7 @@ import {
   benchFailure,
   blankHomes,
   blankRoots,
+  branchName,
   briefFileFor,
   budgetAmount,
   budgetGrant,
@@ -284,6 +285,7 @@ import {
   pathsIn,
   permissionsFromEnv,
   personalData,
+  pickBaseBranch,
   planCallers,
   planJob,
   planReviewAhead,
@@ -2943,7 +2945,7 @@ test('regexLintProblems reports flagged literals, and allowlist entries that are
 test('regex literals in core.mjs and job.mjs avoid two backtracking shapes (lesson L30)', () => {
   const coverage = {
     'factory/lib/core.mjs': { floor: 350, mustFind: [/^<{7}(?: |$)/, /^(?:(?:export|async)\s+)*(?:function\s+([A-Za-z_$][\w$]*)\s*\(|(?:[A-Za-z_$][\w$]*\.)*([A-Za-z_$][\w$]*)\()/, /^[A-Za-z0-9]{1,10}$/] },
-    'factory/bin/job.mjs': { floor: 15, mustFind: [/^\d{6} [0-9a-f]{40,64} 0\t(.+)$/s, /^[A-Za-z0-9._-]+$/] },
+    'factory/bin/job.mjs': { floor: 14, mustFind: [/^\d{6} [0-9a-f]{40,64} 0\t(.+)$/s, /^[A-Za-z0-9._-]+$/] },
   };
   const files = Object.keys(coverage).map((path) => ({ path, text: path === 'factory/lib/core.mjs' ? coreSource() : readFileSync(new URL(`../${path}`, import.meta.url), 'utf8') }));
   for (const { path, text } of files) {
@@ -11786,8 +11788,8 @@ test('planReviewReason: the return text after a return to design, the first-pass
 test('the design describes the return to design and its limits (#116)', () => {
   const design = readFileSync(new URL('../factory/DESIGN.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const gaps = design.split('\n## Known gaps\n')[1].trimEnd().split('\n').filter((l) => l.startsWith('- '));
-  // The six gaps of the tracker and code host interfaces (#129 AC27) follow these three, in this order, and then the two of the Jira tracker (#374) and the one of GitLab (#131) and the one of Azure DevOps (#132) and the one of the deploy stations (#143) and the one of the production watch (#145) and the four of team mode (#135, #136, #138, #139), before the eight of the agent eval set (#158) and the five of the stack presets (#117) and the one of the benchmark's stack preset seam (#368) and the six of the Django preset (#369) and the seven of the .NET preset (#370) and the four of the Java preset (#371) and the three of the Go preset (#372) and the ten of the model trials (#159) and the ten of the backlog planner (#385) and the three of function contracts (#446).
-  assert.deepEqual(gaps.slice(-76, -67).map((l) => l.split('**')[1]), [
+  // The six gaps of the tracker and code host interfaces (#129 AC27) follow these three, in this order, and then the two of the Jira tracker (#374) and the one of GitLab (#131) and the one of Azure DevOps (#132) and the one of the deploy stations (#143) and the one of the production watch (#145) and the four of team mode (#135, #136, #138, #139), before the eight of the agent eval set (#158) and the five of the stack presets (#117) and the one of the benchmark's stack preset seam (#368) and the six of the Django preset (#369) and the seven of the .NET preset (#370) and the four of the Java preset (#371) and the three of the Go preset (#372) and the ten of the model trials (#159) and the ten of the backlog planner (#385) and the three of function contracts (#446) and the one of the base branch (#445).
+  assert.deepEqual(gaps.slice(-77, -68).map((l) => l.split('**')[1]), [
     'Only the listed surfaces send a job back to design.',
     'A gate file says a job was sent back to design only until the next gate.',
     'A return to design does not check that the design changed.',
@@ -23037,4 +23039,32 @@ test('budget in weighted tokens and agent runs: plan-neutral limits that every C
   assert.match(instanceStop(inst), /^This checkout ran 3 agent runs today, its limit of 2 \(resets 2026-12-15T00:00:00\.000Z\)\./);
   assert.deepEqual(budgetSettings({ budget: { unit: 'euros', runs: { job: 1.5 } } }).problems, [
     'budget.unit is "euros", not tokens or usd; using "tokens".', 'budget.runs.job is 1.5, not a whole number above 0 or null; using null.']);
+});
+
+// ---------------------------------------------------------------- the base branch (#445)
+
+test('branchName: a plain branch name passes unchanged, anything git or a shell could misread is null (#445 AC1)', () => {
+  for (const name of ['main', 'trunk', 'feature/m0-extraction-validation', 'release-1.2_x', 'a'.repeat(255)]) assert.equal(branchName(name), name, name);
+  const tab = String.fromCharCode(9);
+  for (const odd of ['', 'a'.repeat(256), '-x', '.x', '/x', 'x/', 'x.', 'a..b', 'a//b', 'a/.b', 'a.lock', 'a.lock/b', 'HEAD', 'a b', `a${tab}b`, 'dév', 'a:b', null, [null], undefined, 7, {}]) {
+    assert.equal(branchName(odd), null, JSON.stringify(odd));
+  }
+});
+
+test('pickBaseBranch: config, then a plain host answer, then origin/HEAD, the current branch and main, with the set-head note on a mismatch (#445 AC2, AC3)', () => {
+  const note = 'The base branch is trunk, the code host\'s default branch, but origin/HEAD in this checkout points at old. To bring it in step, run: git remote set-head origin trunk';
+  const rows = [
+    [{ configured: 'dev', host: 'trunk', originHead: 'origin/old', current: 'x' }, ['dev', 'config', null]],
+    [{ configured: '', host: 'trunk', originHead: 'origin/old' }, ['trunk', 'host', note]],
+    [{ host: 'trunk', originHead: 'origin/old' }, ['trunk', 'host', note]],
+    [{ host: 'trunk', originHead: 'origin/trunk' }, ['trunk', 'host', null]],
+    [{ host: 'trunk' }, ['trunk', 'host', null]],
+    [{ host: '-x', originHead: 'origin/old', current: 'x' }, ['old', 'origin-head', null]],
+    [{ host: null, originHead: ' origin/old ', current: 'x' }, ['old', 'origin-head', null]],
+    [{ originHead: 'origin/', current: ' feat ' }, ['feat', 'current', null]],
+    [{ originHead: 7, current: '' }, ['main', 'default', null]],
+    [{}, ['main', 'default', null]],
+  ];
+  for (const [facts, [branch, source, n]] of rows) assert.deepEqual(pickBaseBranch(facts), { branch, source, note: n }, JSON.stringify(facts));
+  for (const odd of [null, [null], 'x']) assert.deepEqual(pickBaseBranch(odd), { branch: 'main', source: 'default', note: null }, JSON.stringify(odd));
 });
