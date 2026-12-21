@@ -30,14 +30,14 @@ export {
   contractSourcePaths,
   contractTestPaths,
   renderContracts,
-} from './core/contracts.mjs';
+} from './core/contracts.mts';
 export {
   renderStrictness,
   strictCompilerConfigProblems,
   strictCompilerMode,
   strictSettingsPaths,
   strictnessFindings,
-} from './core/strictness.mjs';
+} from './core/strictness.mts';
 export {
   DUPLICATION_LIMITS,
   DUPLICATION_MODES,
@@ -47,7 +47,7 @@ export {
   duplicationSettings,
   duplicationSourcePaths,
   renderDuplicates,
-} from './core/duplication.mjs';
+} from './core/duplication.mts';
 export {
   LANGUAGES,
   languageName,
@@ -198,7 +198,6 @@ export {
   lastReviewed,
   mergeMessage,
   needsRegeneration,
-  parseDiff,
   regressionPlan,
   renderAttribution,
   renderCheck,
@@ -219,6 +218,7 @@ export {
   summarizeTestOutput,
   withTrailers,
 } from './core/gate.mjs';
+export { parseDiff } from './core/diff.mts';
 export {
   ACCEPTANCE_MAX_FILES,
   ACCEPTANCE_MODES,
@@ -456,7 +456,7 @@ export {
   renderPullFeedback,
   reviewCommentScope,
   reviewCommentStats,
-} from './core/corrections.mjs';
+} from './core/corrections.mts';
 export {
   AUTO_ANSWER_NOTE,
   autoAnswerCount,

@@ -1,4 +1,4 @@
-// Technical safety: strict compiler settings (factory/lib/core/strictness.mjs), and the contract rules that ask for a
+// Technical safety: strict compiler settings (factory/lib/core/strictness.mts), and the contract rules that ask for a
 // Requires line on a function that takes parameters and a test that names a new contracted function.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -144,4 +144,18 @@ test('contracts: a new contracted function needs a changed test file that names 
   assert.deepEqual(rules(contracts(ok)), []);
   assert.deepEqual(contractTestPaths(newFile('test/split.test.js', ['x']) + newFile('src/split.js', ['x']), DEFAULT_CONFIG), ['test/split.test.js']);
   assert.deepEqual(contractTestPaths(newFile('test/split.test.js', ['x']), { contracts: 'off' }), []);
+});
+
+test('strictness: a section header that names an inherited property is read as a section and reaches no prototype (#538)', () => {
+  const before = Object.getOwnPropertyNames(Object.prototype).sort();
+  const beforeObject = Object.getOwnPropertyNames(Object).sort();
+  const hostile = '[__proto__]\npolluted = yes\n[constructor]\nstolen = yes\n[toString]\nx = 1\n';
+  assert.deepEqual(rules(run(PY, { 'mypy.ini': hostile })), ['strict-settings-missing tools/split.py']);
+  assert.equal(({}).polluted, undefined);
+  assert.equal(Object.stolen, undefined);
+  assert.deepEqual(Object.getOwnPropertyNames(Object.prototype).sort(), before);
+  assert.deepEqual(Object.getOwnPropertyNames(Object).sort(), beforeObject);
+  // A real section in the same file is still read.
+  assert.deepEqual(rules(run(PY, { 'mypy.ini': `${hostile}[mypy]\nstrict = True\n` })), []);
+  assert.deepEqual(Object.getOwnPropertyNames(Object.prototype).sort(), before);
 });
