@@ -295,13 +295,13 @@ export {
   transcriptContext,
   usagePasses,
   usageRecords,
-} from './core/spend.mjs';
+} from './core/spend.mts';
 export {
   decideRecurrence,
   filesRecord,
   recurrenceRules,
   sourceKeyOf,
-} from './core/recurrence.mjs';
+} from './core/recurrence.mts';
 export {
   acceptedPlan,
   decideDesignTriggers,
@@ -580,7 +580,7 @@ export {
   instanceStop,
   jobBudget,
   weightedTokens,
-} from './core/budget.mjs';
+} from './core/budget.mts';
 export {
   CONFIG_KEYS_BEYOND_DEFAULTS,
   DASHBOARD_SETTINGS,
@@ -589,7 +589,7 @@ export {
   formatConfig,
   settingValue,
   settingsProblems,
-} from './core/dashboard.mjs';
+} from './core/dashboard.mts';
 export {
   gitlabPullFeedback,
   gitlabPullView,
