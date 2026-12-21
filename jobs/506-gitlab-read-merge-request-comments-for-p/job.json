@@ -15,8 +15,8 @@
   ],
   "base": "main",
   "branch": "factory/506-gitlab-read-merge-request-comments-for-p",
-  "stage": "needs-human",
-  "prevStage": "approve",
+  "stage": "merged",
+  "prevStage": "needs-human",
   "waitingFor": "approval",
   "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/507",
   "round": 2,
@@ -73,6 +73,11 @@
       "stage": "needs-human",
       "at": "2026-12-21T08:56:19.567Z",
       "note": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/507"
+    },
+    {
+      "stage": "merged",
+      "at": "2026-12-21T12:14:43.329Z",
+      "note": "merged by human"
     }
   ],
   "reviewers": [
@@ -216,6 +221,8 @@
     "round": 2,
     "at": "2026-12-21T08:56:18.020Z"
   },
+  "mergedBy": "human",
+  "filesChanged": 9,
   "pr": {
     "number": 507,
     "url": "https://github.com/cbeeswax/karkhana/pull/507"

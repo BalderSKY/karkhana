@@ -1,6 +1,6 @@
 ## Job 506-gitlab-read-merge-request-comments-for-p: GitLab: read merge request comments for pull request feedback (#502 follow-up)
 
-**Stage:** needs-human | **Kind:** feature | **Risk:** medium | **Spec rounds:** 1 | **Review rounds:** 2 | **Gate failures:** 0
+**Stage:** merged | **Kind:** feature | **Risk:** medium | **Spec rounds:** 1 | **Review rounds:** 2 | **Gate failures:** 0
 
 ### Timeline
 
@@ -16,6 +16,7 @@
 - 2026-12-21T08:55:48.677Z review
 - 2026-12-21T08:56:16.950Z approve
 - 2026-12-21T08:56:19.567Z needs-human: Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs. The approver did not run: the rules a…
+- 2026-12-21T12:14:43.329Z merged: merged by human
 
 ### Last gate on 1178a95
 
@@ -26,7 +27,7 @@
 - Round 1: code pass, security pass, privacy fail
 - Round 2: security pass, code pass, privacy pass
 
-**Decided:** approval decided by code
+**Decided:** approval decided by code; merged by human
 
 **Record:** https://github.com/cbeeswax/karkhana/tree/factory-records/jobs/506-gitlab-read-merge-request-comments-for-p
 
