@@ -1,0 +1,237 @@
+{
+  "recordVersion": 1,
+  "id": "506-gitlab-read-merge-request-comments-for-p",
+  "issue": 506,
+  "url": "https://github.com/cbeeswax/karkhana/issues/506",
+  "title": "GitLab: read merge request comments for pull request feedback (#502 follow-up)",
+  "type": "feature",
+  "risk": "medium",
+  "pain": "low",
+  "surfaces": [
+    "api",
+    "logic",
+    "pii",
+    "docs"
+  ],
+  "base": "main",
+  "branch": "factory/506-gitlab-read-merge-request-comments-for-p",
+  "stage": "needs-human",
+  "prevStage": "approve",
+  "waitingFor": "approval",
+  "blockedReason": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/507",
+  "round": 2,
+  "specRound": 1,
+  "createdAt": "2026-12-21T08:20:17.149Z",
+  "history": [
+    {
+      "stage": "intake",
+      "at": "2026-12-21T08:20:17.149Z"
+    },
+    {
+      "stage": "design",
+      "at": "2026-12-21T08:21:38.455Z",
+      "note": "GitLab code host pullFeedback is a confirmed null stub; reading merge request notes into the shape core already filters is a contained adapter change with tests and doc updates"
+    },
+    {
+      "stage": "spec",
+      "at": "2026-12-21T08:23:27.545Z"
+    },
+    {
+      "stage": "grill",
+      "at": "2026-12-21T08:26:31.904Z"
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-21T08:28:50.756Z"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-21T08:48:36.818Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-21T08:48:38.462Z"
+    },
+    {
+      "stage": "build",
+      "at": "2026-12-21T08:49:06.997Z",
+      "note": "rework after review: privacy"
+    },
+    {
+      "stage": "gate",
+      "at": "2026-12-21T08:55:46.784Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-21T08:55:48.677Z"
+    },
+    {
+      "stage": "approve",
+      "at": "2026-12-21T08:56:16.950Z"
+    },
+    {
+      "stage": "needs-human",
+      "at": "2026-12-21T08:56:19.567Z",
+      "note": "Approval needed: Auto-merge is turned off. Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs. The approver did not run: the rules already need a human. Review https://github.com/cbeeswax/karkhana/pull/507"
+    }
+  ],
+  "reviewers": [
+    {
+      "name": "code",
+      "model": "sonnet"
+    },
+    {
+      "name": "security",
+      "model": "sonnet"
+    },
+    {
+      "name": "privacy",
+      "model": "sonnet"
+    }
+  ],
+  "verdicts": {
+    "1": {
+      "code": {
+        "verdict": "pass",
+        "at": "2026-12-21T08:48:59.476Z",
+        "summary": "GitLab pullFeedback reads merge request notes through one paginated request and a pure gitlabPullFeedback; AC1-AC8 are met and the gate record holds. Only minor notes.",
+        "commit": "30d5792f33a5e85484acd76328bdae3b52819f9a"
+      },
+      "security": {
+        "verdict": "pass",
+        "at": "2026-12-21T08:49:05.354Z",
+        "summary": "Read-only GitLab notes call with a safe path, fail-closed errors and a total mapper; no new attack surface; only minor notes.",
+        "commit": "30d5792f33a5e85484acd76328bdae3b52819f9a"
+      },
+      "privacy": {
+        "verdict": "fail",
+        "at": "2026-12-21T08:49:05.943Z",
+        "summary": "GitLab note position path is kept from an outside reply with only a type check, then written to pr-comments.md and a mistake record; bound it",
+        "commit": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+        "repeated": []
+      }
+    },
+    "2": {
+      "security": {
+        "verdict": "pass",
+        "at": "2026-12-21T08:56:03.611Z",
+        "summary": "Round 2 delta only restricts GitLab diff-note paths to 1-300 characters without control characters or backticks, falling back to null. No new attack surface.",
+        "commit": "1178a9527479a1d49ba2b2305f9a3057e998a42e"
+      },
+      "code": {
+        "verdict": "pass",
+        "at": "2026-12-21T08:56:05.807Z",
+        "summary": "Round 2 delta (path filter for GitLab diff-note paths, with its Ensures line and test) is correct and commented; gate record holds; no findings.",
+        "commit": "1178a9527479a1d49ba2b2305f9a3057e998a42e"
+      },
+      "privacy": {
+        "verdict": "pass",
+        "at": "2026-12-21T08:56:10.419Z",
+        "summary": "GitLab diff-note paths are now bounded (1-300 chars, no control characters or backticks) and tested; round 1 finding fixed, no new privacy issues.",
+        "commit": "1178a9527479a1d49ba2b2305f9a3057e998a42e"
+      }
+    }
+  },
+  "panels": {
+    "1": {
+      "reviewers": [
+        "code",
+        "security",
+        "privacy"
+      ],
+      "rule": "full",
+      "reason": "a normal round",
+      "beyond": [],
+      "ranges": {
+        "code": {
+          "from": null,
+          "to": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "rule": "first-review"
+        },
+        "security": {
+          "from": null,
+          "to": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "rule": "first-review"
+        },
+        "privacy": {
+          "from": null,
+          "to": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "rule": "first-review"
+        }
+      }
+    },
+    "2": {
+      "reviewers": [
+        "code",
+        "security",
+        "privacy"
+      ],
+      "rule": "full",
+      "reason": "a normal round",
+      "beyond": [],
+      "ranges": {
+        "code": {
+          "from": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "to": "1178a9527479a1d49ba2b2305f9a3057e998a42e",
+          "rule": "delta"
+        },
+        "security": {
+          "from": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "to": "1178a9527479a1d49ba2b2305f9a3057e998a42e",
+          "rule": "delta"
+        },
+        "privacy": {
+          "from": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+          "to": "1178a9527479a1d49ba2b2305f9a3057e998a42e",
+          "rule": "delta"
+        }
+      }
+    }
+  },
+  "gateFailures": 0,
+  "mistakes": [
+    {
+      "stage": "spec",
+      "kind": "spec-gap",
+      "detail": "Spec holds against the code; 3 gaps the builder can close: test import location in Plan step 1, stale 'first 100 line comments' phrase in DESIGN.md:121, docs should name GitLab Duo's reviewer for ignoreAuthors",
+      "round": 1,
+      "at": "2026-12-21T08:28:49.726Z"
+    },
+    {
+      "stage": "build",
+      "kind": "review-fail:privacy",
+      "detail": "GitLab note position path is kept from an outside reply with only a type check, then written to pr-comments.md and a mistake record; bound it",
+      "round": 1,
+      "at": "2026-12-21T08:49:05.944Z"
+    }
+  ],
+  "approval": {
+    "decidedBy": "code",
+    "recommendation": null,
+    "reason": "",
+    "escalations": [
+      "Auto-merge is turned off",
+      "Touches protected paths: factory/DESIGN.md, factory/lib/core.mjs, factory/lib/core/gitlab.mjs, factory/lib/gitlab.mjs"
+    ],
+    "round": 2,
+    "at": "2026-12-21T08:56:18.020Z"
+  },
+  "pr": {
+    "number": 507,
+    "url": "https://github.com/cbeeswax/karkhana/pull/507"
+  },
+  "lastGate": {
+    "round": 2,
+    "head": "1178a9527479a1d49ba2b2305f9a3057e998a42e",
+    "base": "29fd5f5f1f080b2c8df41f7913bb4bd0af28f1cb",
+    "checks": [
+      {
+        "set": "main",
+        "cmd": "npm test",
+        "pass": true,
+        "code": 0,
+        "ms": 324273
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "round": 1,
+  "head": "30d5792f33a5e85484acd76328bdae3b52819f9a",
+  "base": "29fd5f5f1f080b2c8df41f7913bb4bd0af28f1cb",
+  "criteria": [
+    {
+      "id": "AC1",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlabPullFeedback shapes merge request notes as GitHub comments and line comments, leaving out system notes (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlabPullFeedback knows only an access token bot user as a bot, and an author with no user name is null (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC3",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlabPullFeedback never throws: junk gives empty lists, a system diff note is left out, a bad position gives null (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC4",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlab notes pass through the unchanged pullFeedback filter: people kept, the token bot and system note left out (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC5",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs",
+        "factory/lib/gitlab.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlab: the code host reads a merge request's notes as pull request feedback (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC6",
+      "note": "proven",
+      "files": [
+        "test/hosts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/hosts.test.mjs",
+          "test": "gitlab: the code host reads a merge request's notes as pull request feedback (#506)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "AC7",
+      "note": "proven",
+      "files": [
+        "docs/learning.md",
+        "docs/configuration.md",
+        "factory/DESIGN.md"
+      ],
+      "byHand": null,
+      "run": null,
+      "tests": []
+    },
+    {
+      "id": "AC8",
+      "note": "proven",
+      "files": [
+        "factory/DESIGN.md",
+        "test/contracts.test.mjs"
+      ],
+      "byHand": null,
+      "run": "ran-passed",
+      "tests": [
+        {
+          "path": "test/contracts.test.mjs",
+          "test": "contracts: the documentation names the check (AC21, AC22)",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "test",
+      "cmd": "npm test",
+      "set": "main",
+      "code": 0,
+      "pass": true,
+      "tests": {
+        "source": "node-spec",
+        "pass": 2022,
+        "fail": 0,
+        "skip": 2
+      }
+    }
+  ],
+  "regression": null
+}
