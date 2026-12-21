@@ -172,7 +172,6 @@ export {
   TRAILER_STAGE,
   addedDependencies,
   benchFailure,
-  blankRoots,
   checkLogNames,
   checkPace,
   checkSlopScopes,
@@ -198,7 +197,6 @@ export {
   lastReviewed,
   mergeMessage,
   needsRegeneration,
-  regressionPlan,
   renderAttribution,
   renderCheck,
   renderCheckOutput,
@@ -213,12 +211,13 @@ export {
   reviewRange,
   roundReviewers,
   scanDiff,
-  scanSecrets,
   slopFinding,
   summarizeTestOutput,
   withTrailers,
 } from './core/gate.mjs';
 export { parseDiff } from './core/diff.mts';
+export { blankRoots, scanSecrets } from './core/secrets.mts';
+export { regressionPlan } from './core/regression.mts';
 export {
   ACCEPTANCE_MAX_FILES,
   ACCEPTANCE_MODES,
@@ -229,7 +228,7 @@ export {
   acceptancePlan,
   acceptanceWanted,
   decideAcceptance,
-} from './core/acceptance.mjs';
+} from './core/acceptance.mts';
 export {
   MUTATION_MAX,
   MUTATION_MODES,
@@ -238,7 +237,7 @@ export {
   mutatedLine,
   mutationConfigProblems,
   mutationPlan,
-} from './core/mutation.mjs';
+} from './core/mutation.mts';
 export {
   BUILD_NOTE_SLOPPY_KINDS,
   CONTEXT_TOP,
@@ -641,7 +640,7 @@ export {
   renderPickComment,
   renderPlan,
   renderPlannerHandoff,
-} from './core/planner.mjs';
+} from './core/planner.mts';
 export {
   OUTAGE_MAX_WAITS,
   RESULT_SHAPES,
