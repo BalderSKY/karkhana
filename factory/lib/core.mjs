@@ -67,7 +67,7 @@ export {
   quotedTestStatus,
   renderCriterionEvidence,
   renderEvidenceSummary,
-} from './core/evidence.mjs';
+} from './core/evidence.mts';
 export {
   MAX_REPORT_BYTES,
   MAX_REPORT_FILES,
@@ -87,7 +87,7 @@ export {
   presetNextStep,
   stackPreset,
   stackReads,
-} from './core/presets.mjs';
+} from './core/presets.mts';
 export {
   changedPaths,
   charterFiles,
@@ -134,7 +134,7 @@ export {
   isCodeDecision,
   renderCodeDecision,
   roundsUsed,
-} from './core/review.mjs';
+} from './core/review.mts';
 export {
   HOST_NEXT_STEP,
   HOST_POLL_MS,
@@ -203,7 +203,7 @@ export {
   scanDiff,
   slopFinding,
   withTrailers,
-} from './core/gate.mjs';
+} from './core/gate.mts';
 export { parseDiff } from './core/diff.mts';
 export { blankRoots, scanSecrets } from './core/secrets.mts';
 export {
@@ -330,7 +330,7 @@ export {
   suggestCheckKind,
   unarchiveLesson,
   waitingLessonsFor,
-} from './core/memory.mjs';
+} from './core/memory.mts';
 export {
   PR_SECTIONS,
   archivedDay,
@@ -389,7 +389,7 @@ export {
   touchedSections,
   unansweredToolProbes,
   unbackedRunClaims,
-} from './core/spec-checks.mjs';
+} from './core/spec-checks.mts';
 export {
   NOTES_LOCK_MAX_MS,
   NOTES_VERSION,

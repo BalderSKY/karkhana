@@ -5,11 +5,11 @@ import { isPlain } from './paths.mts';
 import {
   newSkipReason,
   roundsUsed,
-} from './review.mjs';
+} from './review.mts';
 import {
   MECHANICAL_KINDS,
   classifyBaseConflict,
-} from './gate.mjs';
+} from './gate.mts';
 import {
   NOTES_LOCK_MAX_MS,
 } from './context.mjs';

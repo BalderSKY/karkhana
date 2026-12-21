@@ -31,12 +31,12 @@ import {
   selectLessons,
   waitingLessonsFor,
   waitingLines,
-} from './memory.mjs';
+} from './memory.mts';
 import {
   LENS_QUESTIONS,
   codeSpans,
   specLenses,
-} from './spec-checks.mjs';
+} from './spec-checks.mts';
 import { at, countable, isCount, own, readable, timeOf } from './values.mts';
 import { ticketRef } from './base.mts';
 import { fenced, inlineCode, isHeading, normalise } from './markdown.mts';

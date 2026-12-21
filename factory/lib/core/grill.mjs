@@ -7,7 +7,7 @@ import {
 } from './paths.mts';
 import {
   listedEarlierItems,
-} from './memory.mjs';
+} from './memory.mts';
 import {
   TABLE_REASONS,
   namesSomething,
@@ -17,7 +17,7 @@ import {
   specSectionDiff,
   tokensOf,
   touchedSections,
-} from './spec-checks.mjs';
+} from './spec-checks.mts';
 import {
   LESSON_RESULTS,
   missingProbesBeyond,
