@@ -14,13 +14,15 @@ import {
 import {
   git,
   jobDir,
+  writeJobFile,
+} from '../../lib/env.mts';
+import {
   jobFileExists,
   pathExists,
   readJobFile,
   removeJobFileIfPresent,
-  writeJobFile,
   writeJobFileAsIs,
-} from '../../lib/env.mts';
+} from '../../lib/job-files.mts';
 import { cfg, fail } from './session.mts';
 import { jobText, loadJob } from './jobs.mts';
 import { comment } from './host-text.mts';

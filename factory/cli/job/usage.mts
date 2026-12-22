@@ -15,11 +15,13 @@ import {
 import {
   ROOT,
   jobDir,
+  saveJob,
+} from '../../lib/env.mts';
+import {
   jobFileSize,
   readTextFile,
   regularFileBytes,
-  saveJob,
-} from '../../lib/env.mts';
+} from '../../lib/job-files.mts';
 import { flagText } from './args.mts';
 import { cfg, fail, say } from './session.mts';
 import { listJobs, loadJob } from './jobs.mts';

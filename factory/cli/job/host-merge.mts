@@ -35,12 +35,14 @@ import {
   git,
   gitRaw,
   gitTry,
-  jobFileExists,
-  pathExists,
-  readJobFile,
   saveJob,
   writeJobFile,
 } from '../../lib/env.mts';
+import {
+  jobFileExists,
+  pathExists,
+  readJobFile,
+} from '../../lib/job-files.mts';
 import { tail } from '../../lib/checks.mts';
 import { attempt } from '../../lib/hosts.mts';
 import { dig } from '../../lib/core/values.mts';

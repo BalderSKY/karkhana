@@ -25,12 +25,14 @@ import {
   gitRaw,
   gitTry,
   jobDir,
-  jobFileExists,
   listJobIds,
-  makeDir,
   saveJob,
-  writeJobFileAsIs,
 } from '../../lib/env.mts';
+import {
+  jobFileExists,
+  makeDir,
+  writeJobFileAsIs,
+} from '../../lib/job-files.mts';
 import { attempt } from '../../lib/hosts.mts';
 import { dig } from '../../lib/core/values.mts';
 import { SELF, cfg, fail, say, tracker } from './session.mts';

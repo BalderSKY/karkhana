@@ -20,12 +20,14 @@ import {
   ROOT,
   gitRaw,
   jobDir,
+  writeJobFile,
+} from '../../lib/env.mts';
+import {
   jobFileExists,
   jobFilePath,
   readJobFile,
   removeJobFile,
-  writeJobFile,
-} from '../../lib/env.mts';
+} from '../../lib/job-files.mts';
 import { tail } from '../../lib/checks.mts';
 import { dig } from '../../lib/core/values.mts';
 import { cfg, codeHost, fail } from './session.mts';

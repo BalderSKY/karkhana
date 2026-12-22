@@ -20,12 +20,14 @@ import {
 import {
   git,
   jobDir,
-  jobFileExists,
   jobFiles,
   loadLessons,
+} from '../../lib/env.mts';
+import {
+  jobFileExists,
   pathExists,
   readJobFile,
-} from '../../lib/env.mts';
+} from '../../lib/job-files.mts';
 import { cfg, commands, fail, say } from './session.mts';
 import { jobText, listJobs, loadJob, loadListed } from './jobs.mts';
 import { hostText } from './host-text.mts';
