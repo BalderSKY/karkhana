@@ -13,12 +13,12 @@ import { join } from 'node:path';
 import {
   installCommand,
   missingSkills,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   ROOT,
   loadConfig,
   sh,
-} from '../lib/env.mjs';
+} from '../lib/env.mts';
 
 const cfg = loadConfig().skills;
 const mode = process.argv[2] || 'check';

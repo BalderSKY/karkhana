@@ -13,12 +13,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   isInstanceName,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   JOBS_DIR,
   ROOT,
   loadConfig,
-} from '../lib/env.mjs';
+} from '../lib/env.mts';
 
 const once = process.argv.slice(2).includes('--once');
 if (process.argv.slice(2).some((a) => a !== '--once')) {

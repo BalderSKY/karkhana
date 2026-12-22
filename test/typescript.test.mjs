@@ -103,10 +103,24 @@ const CONVERTED = [
   'factory/lib/core/plan.mts',
   'factory/lib/core/routing.mts',
   'factory/lib/core/text.mts',
+  // #559: the file that re-exports the core, then the adapters in factory/lib.
+  'factory/lib/core.mts',
+  'factory/lib/env.mts',
+  'factory/lib/rest-request.mts',
+  'factory/lib/checks.mts',
+  'factory/lib/adapters.mts',
+  'factory/lib/runner.mts',
+  'factory/lib/azure.mts',
+  'factory/lib/fake-tracker.mts',
+  'factory/lib/github.mts',
+  'factory/lib/gitlab.mts',
+  'factory/lib/hosts.mts',
+  'factory/lib/jira.mts',
+  'factory/lib/rest.mts',
 ];
 
 test('typed modules: the converted list is exact, and none has an untyped twin (#517)', () => {
-  assert.deepEqual(TYPED, [...CONVERTED].sort(), 'add a newly converted module to CONVERTED');
+  assert.deepEqual([...TYPED].sort(), [...CONVERTED].sort(), 'add a newly converted module to CONVERTED');
   for (const p of CONVERTED) assert.equal(existsSync(join(root, p.replace(/\.mts$/, '.mjs'))), false, `${p} also exists as .mjs`);
 });
 

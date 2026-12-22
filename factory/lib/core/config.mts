@@ -1,4 +1,4 @@
-// Part of factory/lib/core.mjs, split by area. Callers import from core.mjs, not from here.
+// Part of factory/lib/core.mts, split by area. Callers import from core.mts, not from here.
 import { azureConfigProblems } from './azure.mts';
 import { jiraConfigProblems } from './jira.mts';
 import { LINE_BREAKERS } from './base.mts';
@@ -553,7 +553,7 @@ export function contractsConfigProblems(cfg: unknown): string[] {
   return [`contracts must be one of: ${CONTRACT_MODES.join(', ')} (it is ${JSON.stringify(value).replace(LINE_BREAKERS, ' ')}).`];
 }
 
-/** The CLI adapters the headless orchestrator can start agents with (runner.adapter; factory/lib/adapters.mjs). */
+/** The CLI adapters the headless orchestrator can start agents with (runner.adapter; factory/lib/adapters.mts). */
 export const ADAPTER_NAMES: readonly AdapterName[] = ['claude-code', 'codex', 'copilot', 'gemini', 'grok', 'kiro'];
 const PERMISSION_MODES: readonly PermissionMode[] = ['auto', 'acceptEdits', 'dontAsk'];
 const TIMEOUT_STAGES: readonly string[] = ['intake', 'decompose', 'design', 'spec', 'grill', 'acceptance', 'build', 'review', 'approve'];

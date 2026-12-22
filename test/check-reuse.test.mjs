@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 import {
   renderCheck,
   reusableCheckRun,
-} from '../factory/lib/core.mjs';
-import { readCheckRun, recordCheckRun, treeState } from '../factory/lib/checks.mjs';
+} from '../factory/lib/core.mts';
+import { readCheckRun, recordCheckRun, treeState } from '../factory/lib/checks.mts';
 
 const HEAD = 'a'.repeat(40);
 const CMD = 'npm test';

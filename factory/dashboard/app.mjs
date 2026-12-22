@@ -19,14 +19,14 @@ import {
   settingsProblems,
   stageDurations,
   summarizeUsage,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   ROOT,
   jobDir,
   jobFiles,
   listJobs,
   loadConfig,
-} from '../lib/env.mjs';
+} from '../lib/env.mts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const CONFIG_FILE = join(ROOT, 'factory', 'factory.config.json');

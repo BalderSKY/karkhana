@@ -27,14 +27,14 @@ import {
   gardenerPaths,
   gardenerProposals,
   hostChoice,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   ROOT,
   loadConfig,
   sh,
   trackedFileBytes,
-} from '../lib/env.mjs';
-import { attempt, openTracker } from '../lib/hosts.mjs';
+} from '../lib/env.mts';
+import { attempt, openTracker } from '../lib/hosts.mts';
 
 const cfg = loadConfig();
 const { problems } = hostChoice(cfg);

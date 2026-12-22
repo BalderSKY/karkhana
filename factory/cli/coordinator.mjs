@@ -14,7 +14,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
-import { openTracker } from '../lib/hosts.mjs';
+import { openTracker } from '../lib/hosts.mts';
 import {
   COORDINATOR_DEFAULTS,
   coordinatorConfigProblems,
@@ -28,11 +28,11 @@ import {
   releaseLease,
   ticketAllowed,
   workerAuth,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   ROOT,
   loadConfig,
-} from '../lib/env.mjs';
+} from '../lib/env.mts';
 
 const args = process.argv.slice(2);
 const portAt = args.indexOf('--port');

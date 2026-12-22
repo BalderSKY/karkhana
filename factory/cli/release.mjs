@@ -43,7 +43,7 @@ import {
   suspectJobs,
   unreleasedJobs,
   watchErrorTicket,
-} from '../lib/core.mjs';
+} from '../lib/core.mts';
 import {
   ROOT,
   git,
@@ -51,8 +51,8 @@ import {
   listJobs,
   loadConfig,
   sh,
-} from '../lib/env.mjs';
-import { attempt, baseBranchOf, openCodeHost, openTracker } from '../lib/hosts.mjs';
+} from '../lib/env.mts';
+import { attempt, baseBranchOf, openCodeHost, openTracker } from '../lib/hosts.mts';
 
 const say = (msg) => console.log(msg);
 const fail = (msg) => { console.error(`ERROR: ${msg}`); process.exit(1); };
