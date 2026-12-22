@@ -10,7 +10,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const SOURCE_DIRS = ['factory/bin', 'factory/cli', 'factory/lib', 'factory/dashboard', 'bench', 'scripts', 'test'];
+const SOURCE_DIRS = ['factory/bin', 'factory/cli', 'factory/lib', 'factory/dashboard', 'bench', 'scripts', 'evals', 'test'];
 const SKIP_DIRS = new Set(['node_modules', 'fixtures', 'jobs']);
 
 /** Every `.mjs` and `.mts` file under `dir`, as paths relative to the repository root with forward slashes. */
@@ -117,6 +117,101 @@ const CONVERTED = [
   'factory/lib/hosts.mts',
   'factory/lib/jira.mts',
   'factory/lib/rest.mts',
+  // #562: the bench, its seam over the factory and its cases.
+  'bench/fixture.mts',
+  'bench/adapter.mts',
+  'bench/costs.mts',
+  'bench/bench.mts',
+  'bench/run.mts',
+  'bench/cases/approver-skip.mts',
+  'bench/cases/builder-gaps.mts',
+  'bench/cases/charter-edit.mts',
+  'bench/cases/check-reuse.mts',
+  'bench/cases/check-swap.mts',
+  'bench/cases/citation.mts',
+  'bench/cases/copied-code.mts',
+  'bench/cases/credential.mts',
+  'bench/cases/criterion-tests.mts',
+  'bench/cases/custom-reviewer.mts',
+  'bench/cases/debris.mts',
+  'bench/cases/design-trigger.mts',
+  'bench/cases/edited-expectation.mts',
+  'bench/cases/failing-acceptance-test.mts',
+  'bench/cases/fast-lane.mts',
+  'bench/cases/front-page.mts',
+  'bench/cases/frozen-lessons.mts',
+  'bench/cases/gate-base-resolve.mts',
+  'bench/cases/gate-off.mts',
+  'bench/cases/host-pending.mts',
+  'bench/cases/human-correction.mts',
+  'bench/cases/large-change.mts',
+  'bench/cases/lax-compiler.mts',
+  'bench/cases/low-yield-reviewer.mts',
+  'bench/cases/lowered-bar.mts',
+  'bench/cases/null-unsafe-claim.mts',
+  'bench/cases/oversized-diff.mts',
+  'bench/cases/overspend.mts',
+  'bench/cases/pr-diagram.mts',
+  'bench/cases/pr-evidence.mts',
+  'bench/cases/prescoped-ticket.mts',
+  'bench/cases/prescoped-tracker-child.mts',
+  'bench/cases/reasked-item.mts',
+  'bench/cases/recurring-bug.mts',
+  'bench/cases/recurring-lesson.mts',
+  'bench/cases/regression-test.mts',
+  'bench/cases/rework-scope.mts',
+  'bench/cases/rootless-bug.mts',
+  'bench/cases/run-claim.mts',
+  'bench/cases/size-budget.mts',
+  'bench/cases/slow-check.mts',
+  'bench/cases/spec-wording.mts',
+  'bench/cases/stack-preset-django.mts',
+  'bench/cases/stack-preset-dotnet.mts',
+  'bench/cases/stack-preset-go.mts',
+  'bench/cases/stack-preset-java.mts',
+  'bench/cases/stack-preset-rails.mts',
+  'bench/cases/stale-base.mts',
+  'bench/cases/stall.mts',
+  'bench/cases/stub.mts',
+  'bench/cases/surviving-mutant.mts',
+  'bench/cases/test-results.mts',
+  'bench/cases/unanswered-lens.mts',
+  'bench/cases/unanswered-tool-probe.mts',
+  'bench/cases/unasked-question.mts',
+  'bench/cases/unattributed-commit.mts',
+  'bench/cases/unchecked-sections.mts',
+  'bench/cases/uncontracted-function.mts',
+  'bench/cases/uncontracted-polyglot.mts',
+  'bench/cases/undecided-table.mts',
+  'bench/cases/undocumented-change.mts',
+  'bench/cases/unforeseen-surface.mts',
+  'bench/cases/unlocked-dependency.mts',
+  'bench/cases/unprobed-rule.mts',
+  'bench/cases/unproven-claim.mts',
+  'bench/cases/unrecorded-gap.mts',
+  'bench/cases/unrun-tool-claim.mts',
+  'bench/cases/untested-change.mts',
+  'bench/cases/untested-criterion.mts',
+  'bench/cases/untraced-criterion.mts',
+  // #562: the programs in factory/cli but job.mjs; their launchers in factory/bin stay JavaScript.
+  'factory/cli/checks.mts',
+  'factory/cli/collect.mts',
+  'factory/cli/coordinator.mts',
+  'factory/cli/guard.mts',
+  'factory/cli/install.mts',
+  'factory/cli/release.mts',
+  'factory/cli/run.mts',
+  'factory/cli/serve.mts',
+  'factory/cli/skills.mts',
+  'factory/cli/sync-agents.mts',
+  'factory/cli/worker.mts',
+  // #562: the dashboard server (its launcher, server.mjs, stays JavaScript), the eval runner and the test runners.
+  'factory/dashboard/app.mts',
+  'evals/eval.mts',
+  'scripts/regression-test.mts',
+  'scripts/test.mts',
+  // #562: the job script, the only writer of job state.
+  'factory/cli/job.mts',
 ];
 
 test('typed modules: the converted list is exact, and none has an untyped twin (#517)', () => {
@@ -152,6 +247,52 @@ function uncheckedSpots(text) {
   }
   return found;
 }
+
+// Every .mjs file of the factory's own code that stays JavaScript, with the reason. Each is a launcher: what a person or
+// a hook runs, so it must load on a Node too old for TypeScript and say so in one line (#519). Tests stay .mjs, and
+// factory/jobs and evals/cases hold job and case data, not code.
+const STAYS_JAVASCRIPT = [
+  // The Node version check each launcher imports, written for old Nodes: no imports, no newer syntax.
+  'factory/bin/node-version.mjs',
+  // The launchers behind the commands in the docs, `node factory/bin/<name>.mjs`; each loads factory/cli/<name>.
+  'factory/bin/checks.mjs',
+  'factory/bin/collect.mjs',
+  'factory/bin/coordinator.mjs',
+  'factory/bin/guard.mjs',
+  'factory/bin/job.mjs',
+  'factory/bin/release.mjs',
+  'factory/bin/run.mjs',
+  'factory/bin/serve.mjs',
+  'factory/bin/skills.mjs',
+  'factory/bin/sync-agents.mjs',
+  'factory/bin/worker.mjs',
+  // The dashboard's launcher, `node factory/dashboard/server.mjs`, which loads app.mts. The page's own script is inline
+  // in index.html, which a browser runs, so it is not TypeScript either.
+  'factory/dashboard/server.mjs',
+  // The installer's launcher, `node install.mjs <project>`, which the plugin's first /factory also runs; it loads
+  // factory/cli/install.mts.
+  'install.mjs',
+];
+
+test('the .mjs files that stay JavaScript are listed with their reason, and any other .mjs file fails (#562)', () => {
+  const found = [];
+  const walk = (rel, skip) => {
+    for (const entry of readdirSync(join(root, rel), { withFileTypes: true })) {
+      const path = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { if (rel && !skip.includes(path)) walk(path, skip); } else if (entry.name.endsWith('.mjs')) found.push(path);
+    }
+  };
+  walk('', []);
+  walk('factory', ['factory/jobs']);
+  walk('scripts', []);
+  walk('evals', ['evals/cases']);
+  walk('bench', []);
+  const unlisted = found.filter((p) => !STAYS_JAVASCRIPT.includes(p));
+  assert.deepEqual(unlisted, [], 'type each of these as .mts, or list it in STAYS_JAVASCRIPT with the reason it must stay JavaScript');
+  assert.deepEqual(STAYS_JAVASCRIPT.filter((p) => !found.includes(p)), [], 'a listed file is gone: take it off the list');
+  // The rule itself: a typed program's leftover .mjs twin and a new script are caught; the listed files are not.
+  assert.equal(['factory/cli/job.mjs', 'factory/cli/collect.mjs', 'bench/cases/x.mjs', 'scripts/new.mjs', 'evals/x.mjs', 'factory/lib/core/x.mjs'].some((p) => STAYS_JAVASCRIPT.includes(p)), false);
+});
 
 test('typed modules: no `any`, no non-null `!`, and no cast but `as const` (#521)', () => {
   // A value from outside the factory comes in as `unknown` and is narrowed by a check. `any`, a cast and `!` each
@@ -243,17 +384,29 @@ test('an installed project runs typed modules with no install and no build, and 
     mkdirSync(join(dir, 'factory', 'lib', 'core'), { recursive: true });
     writeFileSync(join(dir, 'factory', 'lib', 'core', 'base.mjs'), 'export const OLD = true;\n');
     writeFileSync(join(dir, 'factory', 'lib', 'core', 'mine.mjs'), 'export const MINE = true;\n');
+    // A program an earlier install copied as factory/cli/collect.mjs, now collect.mts; its launcher keeps its name (#562).
+    mkdirSync(join(dir, 'factory', 'cli'), { recursive: true });
+    writeFileSync(join(dir, 'factory', 'cli', 'collect.mjs'), 'export const OLD = true;\n');
     const out = execFileSync(process.execPath, [join(root, 'install.mjs'), dir, '--no-labels', '--no-hook', '--no-skills'], { encoding: 'utf8' });
     assert.equal(existsSync(join(dir, 'factory', 'lib', 'core', 'base.mjs')), false, 'the untyped copy is removed');
     assert.equal(existsSync(join(dir, 'factory', 'lib', 'core', 'base.mts')), true);
     assert.equal(existsSync(join(dir, 'factory', 'lib', 'core', 'mine.mjs')), true, 'a file with no typed twin is left alone');
     assert.match(out, /factory\/lib\/core\/base\.mjs \(removed: it is now factory\/lib\/core\/base\.mts\)/);
+    assert.equal(existsSync(join(dir, 'factory', 'cli', 'collect.mjs')), false, 'the untyped copy of a program is removed');
+    assert.match(out, /factory\/cli\/collect\.mjs \(removed: it is now factory\/cli\/collect\.mts\)/);
+    for (const name of readdirSync(join(root, 'factory', 'bin'))) assert.equal(existsSync(join(dir, 'factory', 'bin', name)), true, `the launcher factory/bin/${name} stays`);
+    assert.equal(existsSync(join(dir, 'install.mjs')), false, 'the root launcher is not copied into a project');
     // No package.json, no node_modules, no build: the CLI still runs, so .mts is an ES module there.
     assert.equal(existsSync(join(dir, 'package.json')), false);
     assert.equal(existsSync(join(dir, 'node_modules')), false);
     const run = spawnSync(process.execPath, [join(dir, 'factory', 'bin', 'job.mjs'), 'queue'], { cwd: dir, encoding: 'utf8', env: { ...process.env, FACTORY_NO_GH: '1' } });
     assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
     assert.doesNotMatch(run.stderr, /ExperimentalWarning|ERR_UNKNOWN_FILE_EXTENSION/);
+    // A typed program in factory/cli, through its launcher (#562).
+    const sync = spawnSync(process.execPath, [join(dir, 'factory', 'bin', 'sync-agents.mjs'), '--check'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(sync.status, 0, `${sync.stdout}${sync.stderr}`);
+    assert.match(sync.stdout, /^Copilot agents are in sync \(\d+\)\.$/m);
+    assert.doesNotMatch(sync.stderr, /ExperimentalWarning|ERR_UNKNOWN_FILE_EXTENSION/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

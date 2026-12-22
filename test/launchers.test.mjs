@@ -14,9 +14,9 @@ const read = (rel) => readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n
 const PROGRAMS = ['checks', 'collect', 'coordinator', 'guard', 'job', 'release', 'run', 'serve', 'skills', 'sync-agents', 'worker'];
 // [launcher, the version check as it imports it, the program it loads]
 const LAUNCHERS = [
-  ...PROGRAMS.map((n) => [`factory/bin/${n}.mjs`, './node-version.mjs', `../cli/${n}.mjs`]),
-  ['factory/dashboard/server.mjs', '../bin/node-version.mjs', './app.mjs'],
-  ['install.mjs', './factory/bin/node-version.mjs', './factory/cli/install.mjs'],
+  ...PROGRAMS.map((n) => [`factory/bin/${n}.mjs`, './node-version.mjs', `../cli/${n}.mts`]),
+  ['factory/dashboard/server.mjs', '../bin/node-version.mjs', './app.mts'],
+  ['install.mjs', './factory/bin/node-version.mjs', './factory/cli/install.mts'],
 ];
 
 test('nodeProblem: Node 22.18 and newer pass; anything older, or unreadable, gets one clear line', () => {
