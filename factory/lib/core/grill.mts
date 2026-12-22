@@ -14,11 +14,11 @@ import {
   specSectionDiff,
   tokensOf,
   touchedSections,
-} from './spec-checks.mts';
+} from './spec/index.mts';
 import {
   LESSON_RESULTS,
   missingProbesBeyond,
-} from './context.mts';
+} from './context/index.mts';
 import { ascendingUnique, countable, dig, isOneOf, isPlain, lookup, timeOf } from './values.mts';
 import { fenced, itemEvidence, letters, noteItems, sectionLines, specCriteria } from './markdown.mts';
 import { autoAnswerCount } from './history.mts';
@@ -31,7 +31,7 @@ import type { Citation } from './citations.mts';
 import type { Config } from './config-types.mts';
 import type { FencedLine } from './markdown.mts';
 import type { GrillSection, ParsedGrill } from './grill-file.mts';
-import type { Probe, RuleAnchors, SectionChange, TouchedSection } from './spec-checks.mts';
+import type { Probe, RuleAnchors, SectionChange, TouchedSection } from './spec/index.mts';
 import type { ScopeRule } from './spec-scope.mts';
 import type { TableRow } from './tables.mts';
 import type { Job } from './types.mts';

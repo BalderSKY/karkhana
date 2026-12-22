@@ -33,8 +33,8 @@ import {
   unbackedRunClaims,
 } from '../factory/lib/core.mts';
 import type { Config, SlopRule } from '../factory/lib/core/config-types.mts';
-import type { AtlasName, ContextPack, NoteWithheld, ResearchNote } from '../factory/lib/core/context.mts';
-import type { ConflictKind, Finding, PanelDecision, PanelFacts, PanelJob, PanelResolution, ScanResult } from '../factory/lib/core/gate.mts';
+import type { AtlasName, ContextPack, NoteWithheld, ResearchNote } from '../factory/lib/core/context/index.mts';
+import type { ConflictKind, Finding, PanelDecision, PanelFacts, PanelJob, PanelResolution, ScanResult } from '../factory/lib/core/gate/index.mts';
 import type { ParsedGrill } from '../factory/lib/core/grill-file.mts';
 import type { BuildNoteCheck, EarlierGapAnswers, EarlierGrillItem, EarlierGrillItems, SpecScope } from '../factory/lib/core/grill.mts';
 import type { GateBaseDecision } from '../factory/lib/core/host.mts';
@@ -45,8 +45,8 @@ import type { Classification, IntakeFallback, PlanInput, TrackerChildSkip } from
 import type { Rates } from '../factory/lib/core/pricing.mts';
 import type { Recurrence } from '../factory/lib/core/recurrence.mts';
 import type { AddedSurface, FastLane, FastLaneRule, GrillOutcome, Reroute, RerouteAdded, Reviewer, SpecRecord } from '../factory/lib/core/routing.mts';
-import type { PlanCaller, Probe, RunClaim, SectionChange, TouchedSection } from '../factory/lib/core/spec-checks.mts';
-import type { ResumeDecision, ResumeFallback, SloppyEntry, SloppyRate, SloppyRates } from '../factory/lib/core/spend.mts';
+import type { PlanCaller, Probe, RunClaim, SectionChange, TouchedSection } from '../factory/lib/core/spec/index.mts';
+import type { ResumeDecision, ResumeFallback, SloppyEntry, SloppyRate, SloppyRates } from '../factory/lib/core/spend/index.mts';
 import type { SplitStatus, SplitTicket, TicketState } from '../factory/lib/core/tickets.mts';
 import type { GateCheck, HistoryEntry, Job } from '../factory/lib/core/types.mts';
 import { isPlain } from '../factory/lib/core/values.mts';
@@ -68,8 +68,8 @@ export interface CoreSourceFile {
   text: string;
 }
 
-// core.mts re-exports the modules in factory/lib/core/, so a test that reads the source reads them all.
-export const CORE_FILES: string[] = ['factory/lib/core.mts', ...readdirSync(new URL('../factory/lib/core/', import.meta.url)).filter((f) => /\.m[jt]s$/.test(f)).sort().map((f) => `factory/lib/core/${f}`)];
+// core.mts re-exports the modules in factory/lib/core/ and its area folders, so a test that reads the source reads them all.
+export const CORE_FILES: string[] = ['factory/lib/core.mts', ...readdirSync(new URL('../factory/lib/core/', import.meta.url), { recursive: true, encoding: 'utf8' }).map((f) => f.replaceAll('\\', '/')).filter((f) => /\.m[jt]s$/.test(f)).sort().map((f) => `factory/lib/core/${f}`)];
 export const coreSources = (): CoreSourceFile[] => CORE_FILES.map((path) => ({ path, text: readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n') }));
 export const coreSource = (): string => coreSources().map((s) => s.text).join('\n');
 

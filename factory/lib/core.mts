@@ -203,7 +203,7 @@ export {
   scanDiff,
   slopFinding,
   withTrailers,
-} from './core/gate.mts';
+} from './core/gate/index.mts';
 export { parseDiff } from './core/diff.mts';
 export { blankRoots, scanSecrets } from './core/secrets.mts';
 export {
@@ -288,7 +288,7 @@ export {
   transcriptContext,
   usagePasses,
   usageRecords,
-} from './core/spend.mts';
+} from './core/spend/index.mts';
 export {
   decideRecurrence,
   filesRecord,
@@ -389,7 +389,7 @@ export {
   touchedSections,
   unansweredToolProbes,
   unbackedRunClaims,
-} from './core/spec-checks.mts';
+} from './core/spec/index.mts';
 export {
   NOTES_LOCK_MAX_MS,
   NOTES_VERSION,
@@ -428,7 +428,7 @@ export {
   setAtlasProse,
   specCodeNames,
   updateNote,
-} from './core/context.mts';
+} from './core/context/index.mts';
 export {
   profileLimit,
   projectProfile,

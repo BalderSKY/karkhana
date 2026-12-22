@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/gate.mts, split out of core.test.mjs (#566).
+// Tests of the gate area (factory/lib/core/gate/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -150,7 +150,7 @@ import type { PathLine, ReasonCode } from './core-shared.mts';
 import { untyped } from './untyped.mts';
 import { dig, isPlain, lookup } from '../factory/lib/core/values.mts';
 import type { Config, SlopRule } from '../factory/lib/core/config-types.mts';
-import type { CheckView, ConflictKind, Finding, GateFailureDecision, PanelDecision, RegressionVerdict, Regeneration, RenderedFile, ResolvedFile, ReviewRange } from '../factory/lib/core/gate.mts';
+import type { CheckView, ConflictKind, Finding, GateFailureDecision, PanelDecision, RegressionVerdict, Regeneration, RenderedFile, ResolvedFile, ReviewRange } from '../factory/lib/core/gate/index.mts';
 import type { GateBaseDecision } from '../factory/lib/core/host.mts';
 import type { Job } from '../factory/lib/core/types.mts';
 

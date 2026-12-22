@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/context.mts, split out of core.test.mjs (#566).
+// Tests of the context area (factory/lib/core/context/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -43,7 +43,7 @@ import {
   updateNote,
 } from '../factory/lib/core.mts';
 import { dig, isPlain } from '../factory/lib/core/values.mts';
-import type { Atlas, AtlasBuild, AtlasEntry, AtlasName, NoteChange, NotesRead, ProseRead, ProseRecord, ResearchNote } from '../factory/lib/core/context.mts';
+import type { Atlas, AtlasBuild, AtlasEntry, AtlasName, NoteChange, NotesRead, ProseRead, ProseRecord, ResearchNote } from '../factory/lib/core/context/index.mts';
 import { assertLinear } from './hostile-inputs.mts';
 import { untyped } from './untyped.mts';
 import type { CoreSourceFile } from './core-shared.mts';
