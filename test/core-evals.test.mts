@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/evals.mts, split out of core.test.mjs (#566).
+// Tests of the evals area (factory/lib/core/evals/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -38,7 +38,7 @@ import {
   without,
 } from './core-shared.mts';
 import type { ModelsConfig } from '../factory/lib/core/config-types.mts';
-import type { ModelEvidenceReport, ModelSlotReport, TrialResult, TrialSide } from '../factory/lib/core/evals.mts';
+import type { ModelEvidenceReport, ModelSlotReport, TrialResult, TrialSide } from '../factory/lib/core/evals/index.mts';
 import { dig } from '../factory/lib/core/values.mts';
 
 

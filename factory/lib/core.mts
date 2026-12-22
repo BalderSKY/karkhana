@@ -32,7 +32,7 @@ export {
   contractSourcePaths,
   contractTestPaths,
   renderContracts,
-} from './core/contracts.mts';
+} from './core/contracts/index.mts';
 export {
   renderStrictness,
   strictCompilerConfigProblems,
@@ -87,7 +87,7 @@ export {
   presetNextStep,
   stackPreset,
   stackReads,
-} from './core/presets.mts';
+} from './core/presets/index.mts';
 export {
   changedPaths,
   charterFiles,
@@ -125,7 +125,7 @@ export {
   surfacesFromPaths,
   waivedNote,
   yieldConfigProblems,
-} from './core/routing.mts';
+} from './core/routing/index.mts';
 export {
   CODE_DECISION_TITLE,
   afterReviews,
@@ -330,7 +330,7 @@ export {
   suggestCheckKind,
   unarchiveLesson,
   waitingLessonsFor,
-} from './core/memory.mts';
+} from './core/memory/index.mts';
 export {
   PR_SECTIONS,
   archivedDay,
@@ -478,7 +478,7 @@ export {
   renderModelEvidence,
   scoreEvalAttempt,
   summarizeEvalRun,
-} from './core/evals.mts';
+} from './core/evals/index.mts';
 export {
   AZURE_CLOSED_CATEGORIES,
   azureConfigProblems,

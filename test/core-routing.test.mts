@@ -1,8 +1,8 @@
-// Tests of factory/lib/core/routing.mts, split out of core.test.mjs (#566).
+// Tests of the routing area (factory/lib/core/routing/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import type { AddedSurface, RouteInput, RuleSet, SpecRecord, YieldSkips } from '../factory/lib/core/routing.mts';
+import type { AddedSurface, RouteInput, RuleSet, SpecRecord, YieldSkips } from '../factory/lib/core/routing/index.mts';
 import { untyped } from './untyped.mts';
 import { dig, isPlain } from '../factory/lib/core/values.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';

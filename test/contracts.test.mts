@@ -1,4 +1,4 @@
-// Function contracts (#446): the pure gate check in factory/lib/core/contracts.mts, its config key and its brief section.
+// Function contracts (#446): the pure gate check in factory/lib/core/contracts/, its config key and its brief section.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ import {
   renderContracts,
 } from '../factory/lib/core.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';
-import type { ContractResult } from '../factory/lib/core/contracts.mts';
+import type { ContractResult } from '../factory/lib/core/contracts/index.mts';
 import { isPlain } from '../factory/lib/core/values.mts';
 import { assertLinear } from './hostile-inputs.mts';
 

@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/presets.mts, split out of core.test.mjs (#566).
+// Tests of the presets area (factory/lib/core/presets/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -45,7 +45,7 @@ import {
   without,
 } from './core-shared.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';
-import type { StackFacts } from '../factory/lib/core/presets.mts';
+import type { StackFacts } from '../factory/lib/core/presets/index.mts';
 import { dig, isPlain } from '../factory/lib/core/values.mts';
 
 /** Facts as a test builds them: StackFacts, or a damaged copy with a value of another type. */

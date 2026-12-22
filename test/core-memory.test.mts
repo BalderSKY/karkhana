@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/memory.mts, split out of core.test.mjs (#566).
+// Tests of the memory area (factory/lib/core/memory/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -73,7 +73,7 @@ import {
 } from './core-shared.mts';
 import { untyped } from './untyped.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';
-import type { CheckKind, Lesson, Promotion } from '../factory/lib/core/memory.mts';
+import type { CheckKind, Lesson, Promotion } from '../factory/lib/core/memory/index.mts';
 import type { Job } from '../factory/lib/core/types.mts';
 import { dig, isPlain } from '../factory/lib/core/values.mts';
 
