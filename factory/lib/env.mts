@@ -1,6 +1,6 @@
 // Everything that touches the outside world: the filesystem, git, gh, and shell commands.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, linkSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, linkSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -438,6 +438,23 @@ export function jobFileExists(id: string, name: string): boolean {
   return existsSync(join(jobDir(id), name));
 }
 
+/** Whether `path` exists, as a file or anything else (existsSync: a broken link is not there). */
+/**
+ * Creates `name` in the job's folder holding `text`, only when nothing is there yet (opened with 'wx'): false when a
+ * file already is (EEXIST). Any other error is thrown.
+ */
+export function createJobFile(id: string, name: string, text: string): boolean {
+  let fd: number;
+  try { fd = openSync(join(jobDir(id), name), 'wx'); } catch (e) { if (dig(e, 'code') === 'EEXIST') return false; throw e; }
+  try { writeFileSync(fd, text); } finally { closeSync(fd); }
+  return true;
+}
+
+/** Whether anything is at `path` (existsSync: a broken link is not there). */
+export function pathExists(path: string): boolean {
+  return existsSync(path);
+}
+
 /** The path of `name` in the job's folder. */
 export function jobFilePath(id: string, name: string): string {
   return join(jobDir(id), name);
@@ -451,6 +468,11 @@ export function readJobFile(id: string, name: string): string {
 /** Removes `name` from the job's folder; a file that cannot be removed throws. */
 export function removeJobFile(id: string, name: string): void {
   unlinkSync(join(jobDir(id), name));
+}
+
+/** Removes `name` from the job's folder when it is there (rmSync with force): a missing one is no error. */
+export function removeJobFileIfPresent(id: string, name: string): void {
+  rmSync(join(jobDir(id), name), { force: true });
 }
 
 /** The size in bytes of `name` in the job's folder, null when it is missing or not a regular file (lstat: a link is not one). */
