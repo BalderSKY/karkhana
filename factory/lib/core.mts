@@ -26,7 +26,7 @@ export {
   reviewerFamilyProblems,
   runnerChoice,
   stageRun,
-} from './core/config.mts';
+} from './core/config/index.mts';
 export {
   contractFindings,
   contractSourcePaths,
@@ -344,7 +344,7 @@ export {
   renderBriefs,
   renderLessons,
   validatePrDescription,
-} from './core/text.mts';
+} from './core/text/index.mts';
 export {
   LENS_QUESTIONS,
   RUNNER_WORDS,
@@ -460,7 +460,7 @@ export {
   restatedSettledItems,
   reviewFindingDetails,
   reviewFindings,
-} from './core/grill.mts';
+} from './core/grill/index.mts';
 export {
   EVAL_ID,
   EVAL_INPUTS,
@@ -659,7 +659,7 @@ export {
   versionIn,
   watchAgain,
   withFailure,
-} from './core/next.mts';
+} from './core/next/index.mts';
 export { priceRecord } from './core/pricing.mts';
 export {
   AUTO_ANSWER_NOTE,

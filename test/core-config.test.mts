@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/config.mts, split out of core.test.mjs (#566).
+// Tests of the config area (factory/lib/core/config/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -134,9 +134,9 @@ import {
 } from './core-shared.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';
 import type { PanelDecision } from '../factory/lib/core/gate/index.mts';
-import type { SpecScope } from '../factory/lib/core/grill.mts';
+import type { SpecScope } from '../factory/lib/core/grill/index.mts';
 import type { SectionChange, TouchedSection } from '../factory/lib/core/spec/index.mts';
-import type { AgentStep, ReviewStep } from '../factory/lib/core/next.mts';
+import type { AgentStep, ReviewStep } from '../factory/lib/core/next/index.mts';
 import type { Classification, TicketIntake, TicketIntakeSkip } from '../factory/lib/core/plan.mts';
 import type { SplitStatus } from '../factory/lib/core/tickets.mts';
 import type { Job } from '../factory/lib/core/types.mts';
@@ -424,13 +424,13 @@ test('probes.traceAnchors holds every required name once (AC7)', () => {
 // One name per line, so two jobs that add different names touch different lines and git merges them.
 test('import lists and probes arrays have one name per line (AC10)', () => {
   const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  const files = ['factory/bin', 'factory/cli', 'factory/lib', 'factory/dashboard', 'test', 'bench', 'evals']
+  const files = ['factory/bin', 'factory/cli', 'factory/lib', 'factory/lib/runner', 'factory/dashboard', 'test', 'bench', 'bench/adapter', 'evals']
     .flatMap((dir) => readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })
       .filter((e) => e.isFile() && /\.m[jt]s$/.test(e.name)).map((e) => `${dir}/${e.name}`))
     .concat('install.mjs');
   const checked: string[] = [];
   for (const file of files) {
-    for (const [, body = '', specifier = ''] of read(file).matchAll(/^import \{([^}]*)\} from '((?:\.{1,2}\/)(?:[\w-]+\/)*(?:core|env)\.m[jt]s)';$/gm)) {
+    for (const [, body = '', specifier = ''] of read(file).matchAll(/^import \{([^}]*)\} from '((?:\.{1,2}\/)+(?:[\w-]+\/)*(?:core|env)\.m[jt]s)';$/gm)) {
       const names = body.split(',').map((n) => n.trim()).filter(Boolean);
       if (names.length < 2) continue;
       checked.push(`${file} ${specifier}`);
@@ -439,7 +439,13 @@ test('import lists and probes arrays have one name per line (AC10)', () => {
     }
   }
   const required = [
-    'bench/adapter.mts ../factory/lib/core.mts',
+    'bench/adapter/brief.mts ../../factory/lib/core.mts',
+    'bench/adapter/config.mts ../../factory/lib/core.mts',
+    'bench/adapter/evaluate.mts ../../factory/lib/core.mts',
+    'bench/adapter/lessons.mts ../../factory/lib/core.mts',
+    'bench/adapter/scan.mts ../../factory/lib/core.mts',
+    'factory/lib/runner/run.mts ../core.mts',
+    'factory/lib/runner/run.mts ../env.mts',
     'evals/eval.mts ../factory/lib/core.mts',
     'factory/cli/collect.mts ../lib/env.mts',
     'factory/cli/job.mts ../lib/core.mts',

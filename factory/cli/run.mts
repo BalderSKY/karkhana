@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The headless orchestrator: `node factory/bin/run.mjs [<job id> | <issue number>]` runs the factory's queue, one job
-// or one issue with no chat session, starting each agent as a fresh CLI process (runFactory in factory/lib/runner.mts).
+// or one issue with no chat session, starting each agent as a fresh CLI process (runFactory in factory/lib/runner/run.mts).
 // `--watch` passes over the queue again every 10 minutes until a stop a new pass cannot get past (watchAgain).
 // Ctrl+C once stops it after the job script commands already running have ended; again, a second or more later, at once.
 import { performance } from 'node:perf_hooks';
@@ -16,7 +16,7 @@ import {
   loadConfig,
 } from '../lib/env.mts';
 import { openAdapter } from '../lib/adapters.mts';
-import { runFactory } from '../lib/runner.mts';
+import { runFactory } from '../lib/runner/index.mts';
 
 const USAGE = 'Usage: node factory/bin/run.mjs [--watch | <job id> | <issue number>]';
 const WATCH_MS = 10 * 60_000;

@@ -57,8 +57,8 @@ import {
   alive,
   shWithin,
 } from '../factory/lib/env.mts';
-import { runFactory as runFactoryTyped } from '../factory/lib/runner.mts';
-import type { RunOptions, RunResult } from '../factory/lib/runner.mts';
+import { runFactory as runFactoryTyped } from '../factory/lib/runner/index.mts';
+import type { RunOptions, RunResult } from '../factory/lib/runner/index.mts';
 import { FX_PACK, FX_SPEC, FX_SRC, lf } from './context-pack-fixtures.mts';
 import { runInProcess } from './run-in-process.mts';
 import type { InProcessOptions, InProcessResult } from './run-in-process.mts';
@@ -1134,7 +1134,7 @@ const put = (dir: string, files: Record<string, string>) => Object.entries(files
 const commitAll = (r: Repo, message: string) => { r.g('add', '-A'); r.g('commit', '-q', '-m', message); };
 // Main gets the bench (without install.mjs when `markers` is false); the job commits `job`, then main commits `main`.
 function benchConflict(r: Repo, { job, main, markers = true }: { job: Record<string, string>; main: Record<string, string>; markers?: boolean }) {
-  const stubs = { 'bench/bench.mts': '// stub\n', 'bench/adapter.mts': '// stub\n', 'bench/floor.json': '{}\n', 'bench/run.mts': FAKE_BENCH };
+  const stubs = { 'bench/bench.mts': '// stub\n', 'bench/adapter/index.mts': '// stub\n', 'bench/floor.json': '{}\n', 'bench/run.mts': FAKE_BENCH };
   put(r.root, { ...(markers ? { 'install.mjs': '// stub\n' } : {}), ...stubs, ...cases('a.mjs'), ...benchOutputs(['a.mjs']) });
   commitAll(r, 'bench');
   const id = toBuild(r, 'Add bench cases');

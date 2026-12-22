@@ -1,4 +1,4 @@
-// Tests of factory/lib/core/grill.mts, split out of core.test.mjs (#566).
+// Tests of the grill area (factory/lib/core/grill/), split out of core.test.mjs (#566).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -104,7 +104,7 @@ import {
   withPromoteAfter,
 } from './core-shared.mts';
 import type { Config } from '../factory/lib/core/config-types.mts';
-import type { BuildNoteCheck, ReviewFinding, SpecScope } from '../factory/lib/core/grill.mts';
+import type { BuildNoteCheck, ReviewFinding, SpecScope } from '../factory/lib/core/grill/index.mts';
 import { untyped } from './untyped.mts';
 
 /** The first entry of a list, checked to be there. */
