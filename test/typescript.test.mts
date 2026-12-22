@@ -264,6 +264,7 @@ const CONVERTED = [
   // #559: the file that re-exports the core, then the adapters in factory/lib.
   'factory/lib/core.mts',
   'factory/lib/env.mts',
+  'factory/lib/job-files.mts',
   'factory/lib/rest-request.mts',
   'factory/lib/checks.mts',
   'factory/lib/adapters.mts',

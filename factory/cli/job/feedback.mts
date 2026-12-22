@@ -9,10 +9,10 @@ import {
 } from '../../lib/core.mts';
 import {
   gitTry,
-  jobFileExists,
   jobFiles,
   writeJobFile,
 } from '../../lib/env.mts';
+import { jobFileExists } from '../../lib/job-files.mts';
 import { cfg, codeHost, fail, tracker } from './session.mts';
 import { loadJob } from './jobs.mts';
 import { cleanupWorktree, hasOrigin } from './git.mts';

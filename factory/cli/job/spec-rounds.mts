@@ -9,9 +9,9 @@ import {
 } from '../../lib/core.mts';
 import {
   jobFiles,
-  readJobFile,
   writeJobFile,
 } from '../../lib/env.mts';
+import { readJobFile } from '../../lib/job-files.mts';
 import { cfg } from './session.mts';
 import { jobText } from './jobs.mts';
 import { transition } from './transition.mts';

@@ -16,12 +16,14 @@ import {
 } from '../../lib/core.mts';
 import {
   alive,
-  createJobFile,
   jobDir,
+} from '../../lib/env.mts';
+import {
+  createJobFile,
   jobFileExists,
   jobFilePath,
   removeJobFile,
-} from '../../lib/env.mts';
+} from '../../lib/job-files.mts';
 import { dig } from '../../lib/core/values.mts';
 import { SELF, cfg, codeHost, fail, say } from './session.mts';
 import { loadJob, readJobText } from './jobs.mts';

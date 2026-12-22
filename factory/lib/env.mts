@@ -1,6 +1,6 @@
 // Everything that touches the outside world: the filesystem, git, gh, and shell commands.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { closeSync, existsSync, linkSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, linkSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -111,22 +111,6 @@ export const NOTES_FILE = join(MEMORY_DIR, 'notes.json');
 /** notes.json's text, or null when there is no file. Any other read error is thrown. */
 export function readNotesFile(): string | null {
   try { return readFileSync(NOTES_FILE, 'utf8'); } catch (e) { if (dig(e, 'code') === 'ENOENT') return null; throw e; }
-}
-
-/** A file's text as utf8, or the code it failed to read with (dig of the error's code: possibly undefined). Never throws. */
-export function readTextFile(file: string): { ok: true; text: string } | { ok: false; code: unknown } {
-  try { return { ok: true, text: readFileSync(file, 'utf8') }; } catch (e) { return { ok: false, code: dig(e, 'code') }; }
-}
-
-/**
- * The bytes of `file` when it is a regular file (not a link, folder or device) of at most `max` bytes, else null.
- * Never throws, and says nothing: a missing or odd file only means a value is recorded as unknown.
- */
-export function regularFileBytes(file: string, max = Infinity): Buffer | null {
-  try {
-    const st = lstatSync(file);
-    return st.isFile() && st.size <= max ? readFileSync(file) : null;
-  } catch { return null; }
 }
 
 /** The headless orchestrator's lock, .factory/runner.lock under `root`: its text, or null on any read error. */
@@ -421,68 +405,6 @@ export function saveJob<J extends JobFile>(job: J): J {
 export function writeJobFile(job: JobFile, name: string, content: string): void {
   mkdirSync(jobDir(job.id), { recursive: true });
   writeFileSync(join(jobDir(job.id), name), content.endsWith('\n') ? content : `${content}\n`);
-}
-
-/** Writes `content` as the job file `name` byte for byte, adding no newline as writeJobFile does; the job folder must exist. */
-export function writeJobFileAsIs(id: string, name: string, content: string): void {
-  writeFileSync(join(jobDir(id), name), content);
-}
-
-/** Makes the folder `dir` and any parent it lacks; one that exists is left as it is. */
-export function makeDir(dir: string): void {
-  mkdirSync(dir, { recursive: true });
-}
-
-/** Whether `name` exists in the job's folder, as a file or anything else (existsSync: a broken link is not there). */
-export function jobFileExists(id: string, name: string): boolean {
-  return existsSync(join(jobDir(id), name));
-}
-
-/** Whether `path` exists, as a file or anything else (existsSync: a broken link is not there). */
-/**
- * Creates `name` in the job's folder holding `text`, only when nothing is there yet (opened with 'wx'): false when a
- * file already is (EEXIST). Any other error is thrown.
- */
-export function createJobFile(id: string, name: string, text: string): boolean {
-  let fd: number;
-  try { fd = openSync(join(jobDir(id), name), 'wx'); } catch (e) { if (dig(e, 'code') === 'EEXIST') return false; throw e; }
-  try { writeFileSync(fd, text); } finally { closeSync(fd); }
-  return true;
-}
-
-/** Whether anything is at `path` (existsSync: a broken link is not there). */
-export function pathExists(path: string): boolean {
-  return existsSync(path);
-}
-
-/** The path of `name` in the job's folder. */
-export function jobFilePath(id: string, name: string): string {
-  return join(jobDir(id), name);
-}
-
-/** The text of `name` in the job's folder, read as UTF-8; a missing or unreadable file throws. */
-export function readJobFile(id: string, name: string): string {
-  return readFileSync(join(jobDir(id), name), 'utf8');
-}
-
-/** Removes `name` from the job's folder; a file that cannot be removed throws. */
-export function removeJobFile(id: string, name: string): void {
-  unlinkSync(join(jobDir(id), name));
-}
-
-/** Removes `name` from the job's folder when it is there (rmSync with force): a missing one is no error. */
-export function removeJobFileIfPresent(id: string, name: string): void {
-  rmSync(join(jobDir(id), name), { force: true });
-}
-
-/** The size in bytes of `name` in the job's folder, null when it is missing or not a regular file (lstat: a link is not one). */
-export function jobFileSize(id: string, name: string): number | null {
-  try {
-    const st = lstatSync(join(jobDir(id), name));
-    return st.isFile() ? st.size : null;
-  } catch {
-    return null;
-  }
 }
 
 export function jobFiles(id: string): string[] {
