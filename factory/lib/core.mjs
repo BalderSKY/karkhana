@@ -125,7 +125,7 @@ export {
   surfacesFromPaths,
   waivedNote,
   yieldConfigProblems,
-} from './core/routing.mjs';
+} from './core/routing.mts';
 export {
   CODE_DECISION_TITLE,
   afterReviews,
@@ -151,7 +151,7 @@ export {
   notesLockHeld,
   pickBaseBranch,
   waitingOnChecks,
-} from './core/host.mjs';
+} from './core/host.mts';
 export {
   BENCH_COMMAND,
   BENCH_HEADLINE,
@@ -303,7 +303,7 @@ export {
   designTriggerText,
   planJob,
   renderPrescopedIntake,
-} from './core/plan.mjs';
+} from './core/plan.mts';
 export {
   CHECK_KINDS,
   LESSON_SET_REASONS,
@@ -344,7 +344,7 @@ export {
   renderBriefs,
   renderLessons,
   validatePrDescription,
-} from './core/text.mjs';
+} from './core/text.mts';
 export {
   LENS_QUESTIONS,
   RUNNER_WORDS,
@@ -428,7 +428,7 @@ export {
   setAtlasProse,
   specCodeNames,
   updateNote,
-} from './core/context.mjs';
+} from './core/context.mts';
 export {
   profileLimit,
   projectProfile,
@@ -460,7 +460,7 @@ export {
   restatedSettledItems,
   reviewFindingDetails,
   reviewFindings,
-} from './core/grill.mjs';
+} from './core/grill.mts';
 export {
   EVAL_ID,
   EVAL_INPUTS,
@@ -478,7 +478,7 @@ export {
   renderModelEvidence,
   scoreEvalAttempt,
   summarizeEvalRun,
-} from './core/evals.mjs';
+} from './core/evals.mts';
 export {
   AZURE_CLOSED_CATEGORIES,
   azureConfigProblems,
@@ -659,7 +659,7 @@ export {
   versionIn,
   watchAgain,
   withFailure,
-} from './core/next.mjs';
+} from './core/next.mts';
 export { priceRecord } from './core/pricing.mts';
 export {
   AUTO_ANSWER_NOTE,

@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
+import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -93,6 +94,15 @@ const CONVERTED = [
   'factory/lib/core/review.mts',
   'factory/lib/core/spec-checks.mts',
   'factory/lib/linear-match.mts',
+  // #556: the last modules of the core.
+  'factory/lib/core/context.mts',
+  'factory/lib/core/evals.mts',
+  'factory/lib/core/grill.mts',
+  'factory/lib/core/host.mts',
+  'factory/lib/core/next.mts',
+  'factory/lib/core/plan.mts',
+  'factory/lib/core/routing.mts',
+  'factory/lib/core/text.mts',
 ];
 
 test('typed modules: the converted list is exact, and none has an untyped twin (#517)', () => {
@@ -100,27 +110,50 @@ test('typed modules: the converted list is exact, and none has an untyped twin (
   for (const p of CONVERTED) assert.equal(existsSync(join(root, p.replace(/\.mts$/, '.mjs'))), false, `${p} also exists as .mjs`);
 });
 
-// Comments and string or template text are blanked, so a rule about code does not read prose.
-const codeOnly = (text) => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g, ' ');
+// Node's own type stripper says which text is type syntax: it blanks exactly that and leaves the rest as it was. So
+// prose inside a string, a template or a regular expression is never taken for code (#556: text.mts prints sentences
+// with the word `as` in them), and the rule needs no type checker installed.
+const commentFree = (text) => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, ' ');
+
+/** Each `any`, cast (but `as const`) and non-null `!` in TypeScript source `text`, as `<what> at line <n>`. */
+function uncheckedSpots(text) {
+  const stripped = stripTypeScriptTypes(text);
+  assert.equal(stripped.length, text.length, 'the stripper keeps every position');
+  // The erased runs, each joined to the next across white space: `as Foo` is one run, not two.
+  const runs = [];
+  let run = null;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== stripped[i]) { run ??= { start: i, text: '' }; run.text += text.slice(run.start + run.text.length, i + 1); continue; }
+    if (run && !/\s/.test(text[i])) { runs.push(run); run = null; }
+  }
+  if (run) runs.push(run);
+  const found = [];
+  // The other cast, `<Foo>x`, is one Node refuses to strip, so a file with it does not load at all.
+  for (const { start, text: erased } of runs) {
+    const line = text.slice(0, start).split('\n').length;
+    const types = commentFree(erased);
+    if (/(?<![\w$.])any(?![\w$])/.test(types)) found.push(`any at line ${line}`);
+    if (/(?:^|!)\s*as\s+(?!const\b)/.test(types)) found.push(`a cast at line ${line}`);
+    if (/^!/.test(types)) found.push(`a non-null ! at line ${line}`);
+  }
+  return found;
+}
 
 test('typed modules: no `any`, no non-null `!`, and no cast but `as const` (#521)', () => {
   // A value from outside the factory comes in as `unknown` and is narrowed by a check. `any`, a cast and `!` each
   // switch the checker off for that value, which is how an untyped corner comes back.
-  const found = [];
-  for (const file of TYPED) {
-    const code = codeOnly(readFileSync(join(root, file), 'utf8'));
-    for (const [what, re] of [['any', /(?<![\w$.])any(?![\w$])/g], ['a cast', /\bas\s+(?!const\b)[A-Za-z_{(\[]/g], ['a non-null !', /[\w$)\]]!(?=[.\[;,)\s])(?!\s*=)/g]]) {
-      for (const m of code.matchAll(re)) found.push(`${file}: ${what} at offset ${m.index}`);
-    }
-  }
+  const found = TYPED.flatMap((file) => uncheckedSpots(readFileSync(join(root, file), 'utf8')).map((spot) => `${file}: ${spot}`));
   assert.deepEqual(found, []);
-  // The rule itself: each pattern finds its own case and leaves the allowed forms alone.
-  assert.match(codeOnly('const x: any = 1;'), /(?<![\w$.])any(?![\w$])/);
-  assert.doesNotMatch(codeOnly("const many = 'any'; // any"), /(?<![\w$.])any(?![\w$])/);
-  assert.match(codeOnly('const y = x as Foo;'), /\bas\s+(?!const\b)[A-Za-z_{(\[]/);
-  assert.doesNotMatch(codeOnly('const z = [1] as const;'), /\bas\s+(?!const\b)[A-Za-z_{(\[]/);
-  assert.match(codeOnly('return list[0]!.name;'), /[\w$)\]]!(?=[.\[;,)\s])(?!\s*=)/);
-  assert.doesNotMatch(codeOnly('if (a !== b && !c) return a != b;'), /[\w$)\]]!(?=[.\[;,)\s])(?!\s*=)/);
+  // The rule itself: each case is found, and the allowed forms and prose are left alone.
+  assert.deepEqual(uncheckedSpots('const x: any = 1;'), ['any at line 1']);
+  assert.deepEqual(uncheckedSpots('function f(a: Map<string, any>): void {}'), ['any at line 1']);
+  assert.deepEqual(uncheckedSpots('const y = x as Foo;\nconst w = x as unknown as Bar;'), ['a cast at line 1', 'a cast at line 2']);
+  assert.throws(() => uncheckedSpots('const q = <Foo>x;'), /ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX|angle-bracket/);
+  assert.deepEqual(uncheckedSpots('const same = <T,>(xs: readonly T[]): boolean => xs.every((x) => x === xs[0]);\nconst m = new Map<string, number>();'), []);
+  assert.deepEqual(uncheckedSpots('const v = list[0]!.name;\nconst u = v! as Foo;'), ['a non-null ! at line 1', 'a cast at line 2', 'a non-null ! at line 2']);
+  assert.deepEqual(uncheckedSpots("const many = 'any'; // any\nconst z = [1] as const;\nif (a !== b && !c) x = a != b;"), []);
+  assert.deepEqual(uncheckedSpots('interface A {\n  // any old comment\n  as: string;\n  kind: \'any\';\n}\nfunction f<T>(a: T): T { return a; }'), []);
+  assert.deepEqual(uncheckedSpots('const re = /`/; const s = `write its id as End, in any case!`; const r = /x as Foo|any/;'), []);
 });
 
 test('typed modules: files are .mts, never .ts, so they are ES modules whatever package.json a project has (#515)', () => {
