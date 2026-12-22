@@ -230,6 +230,11 @@ const CONVERTED = [
   'factory/lib/core/commands/status.mts',
   'factory/lib/core/commands/approve.mts',
   'factory/lib/core/commands/merge.mts',
+  'factory/lib/core/commands/spec.mts',
+  'factory/lib/core/commands/queue.mts',
+  'factory/lib/core/commands/planner.mts',
+  'factory/lib/core/commands/create.mts',
+  'factory/lib/core/commands/intake.mts',
   'factory/lib/core/next/cli.mts',
   'factory/lib/core/next/commands.mts',
   'factory/lib/core/next/index.mts',
@@ -639,6 +644,11 @@ const CONVERTED = [
   'test/core-commands-status.test.mts',
   'test/core-commands-approve.test.mts',
   'test/core-commands-merge.test.mts',
+  'test/core-commands-spec.test.mts',
+  'test/core-commands-queue.test.mts',
+  'test/core-commands-planner.test.mts',
+  'test/core-commands-create.test.mts',
+  'test/core-commands-intake.test.mts',
   'test/job-effects.test.mts',
 ];
 

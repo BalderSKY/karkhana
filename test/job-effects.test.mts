@@ -23,7 +23,6 @@ const touchesDirectly = (text: string): boolean => imports(text).some((s) => s =
 const STILL_DIRECT = [
   'claims.mts',
   'context-files.mts',
-  'create.mts',
   'gate-base.mts',
   'gate-panel.mts',
   'gate-reroute.mts',
@@ -32,13 +31,10 @@ const STILL_DIRECT = [
   'git.mts',
   'jobs.mts',
   'lesson-sets.mts',
-  'planner.mts',
   'prose.mts',
-  'queue.mts',
   'records.mts',
   'session.mts',
   'shared-jobs.mts',
-  'spec.mts',
   'test-checks.mts',
 ];
 
