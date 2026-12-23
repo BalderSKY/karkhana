@@ -2,7 +2,7 @@
 // every supported Node: Node 22 to 24 load a directory argument as a module, and naming files needs no glob support.
 import { spawnSync } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,8 +48,14 @@ function run(args: readonly string[]): number {
   }
   // One call, so the output holds one summary for the gate to read; forward slashes, which Node never reads as escapes.
   const files = candidates.map((name) => `test/${name}`);
+  // Node's compile cache: a job test loads the job program again for every command it runs, and compiling the same
+  // modules each time was about 15% of the suite on Node 26 (#613). Node 22 gains nothing from it and its full runs
+  // were a little slower with it; Node 24 and 25 are not measured, so only Node 26 and later get it. A caller's own
+  // folder wins on any version.
+  const cache = process.env.NODE_COMPILE_CACHE || (Number(process.versions.node.split('.')[0]) >= 26 ? join(tmpdir(), 'karkhana-test-compile-cache') : undefined);
+  const env = cache === undefined ? process.env : { ...process.env, NODE_COMPILE_CACHE: cache };
   // A caller's own --test-concurrency wins: it comes later on the command line.
-  const child = spawnSync(process.execPath, ['--test', `--test-concurrency=${testConcurrency(availableParallelism())}`, ...args, ...files], { cwd: root, stdio: 'inherit' });
+  const child = spawnSync(process.execPath, ['--test', `--test-concurrency=${testConcurrency(availableParallelism())}`, ...args, ...files], { cwd: root, stdio: 'inherit', env });
   if (child.error) {
     console.error(`Could not start node --test: ${child.error.message}.`);
     return 1;
