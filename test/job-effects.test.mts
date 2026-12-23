@@ -22,20 +22,11 @@ const touchesDirectly = (text: string): boolean => imports(text).some((s) => s =
 // factory/lib/env.mts (#588). Each step of #588 takes names off this list; a name is never added to it.
 const STILL_DIRECT = [
   'claims.mts',
-  'context-files.mts',
-  'gate-base.mts',
-  'gate-panel.mts',
-  'gate-reroute.mts',
-  'gate-run.mts',
-  'gate.mts',
   'git.mts',
   'jobs.mts',
-  'lesson-sets.mts',
-  'prose.mts',
   'records.mts',
   'session.mts',
   'shared-jobs.mts',
-  'test-checks.mts',
 ];
 
 test('the scan finds a value import of node:fs or node:child_process, and not a type import (#588)', () => {
