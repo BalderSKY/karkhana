@@ -320,6 +320,7 @@ export const DEFAULT_CONFIG: Config = {
       'waitingLessonsFor',
       'missingLessonRows',
       'missingSectionsChecked',
+      'openItemsOnClear',
       'grillItemId',
       'countedSpecRounds',
       'earlierGrillItems',

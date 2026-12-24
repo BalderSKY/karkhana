@@ -5,7 +5,7 @@
 // spec-round helpers (factory/cli/job/spec-rounds.mts) only apply them. Callers import from core.mts.
 import { dig, isOneOf, isWhole } from '../values.mts';
 import { grillFormatProblems, parseGrill } from '../grill-file.mts';
-import { earlierGapAnswers, missingLessonRows, missingSectionsChecked, renderBuilderGaps, restatedSettledItems } from '../grill/index.mts';
+import { earlierGapAnswers, missingLessonRows, missingSectionsChecked, openItemsOnClear, renderBuilderGaps, restatedSettledItems } from '../grill/index.mts';
 import { waitingLessonsFor } from '../memory/index.mts';
 import { missingBoundaryProbes, missingProbesBeyond, unansweredToolProbes } from '../spec/index.mts';
 import { detectedSloppy, specCheckRecord } from '../spend/index.mts';
@@ -109,8 +109,9 @@ function settledRounds(job: CommandJob): number[] {
 /**
  * Decides whether the spec check file can be accepted: it is refused (as sloppy work) when it skips a row for a lesson
  * waiting for a check, for an earlier item, for the Sections checked table, or for a Tool probe; when it lists probes
- * beyond what the spec has; or, for revise and ask, when it is not in the format the factory reads. Every problem is
- * listed in one message. An accepted file comes with the snapshots to write and the settled rounds to read.
+ * beyond what the spec has; when it records clear but still lists a question or gap; or, for revise and ask, when it is
+ * not in the format the factory reads. Every problem is listed in one message. An accepted file comes with the snapshots
+ * to write and the settled rounds to read.
  */
 export function decideGrillCheck(job: CommandJob, input: GrillCheckInput): SloppyRefusal | GrillChecked {
   const { result, file, text, spec, cfg } = input;
@@ -126,11 +127,13 @@ export function decideGrillCheck(job: CommandJob, input: GrillCheckInput): Slopp
   const sectionsChecked = missingSectionsChecked({ text, file });
   // A Tool probes row that says no answer goes to a person, or the file names the note or source that answers it (#508).
   const toolProbes = unansweredToolProbes({ spec, text, file, noteIds: input.noteIds });
+  // A clear file that still lists a question or gap is not clear: it records these as revise or ask, or writes None. (#636).
+  const clearItems = openItemsOnClear({ text, file, result });
   // A waiting lesson, an earlier item and the Sections checked table need their rows for clear too: a clear spec check
   // that skipped one is the recurrence this stops.
-  if (beyond.length || lessonRows.length || earlierGaps.problems.length || sectionsChecked.length || toolProbes.length || format.length) {
-    const message = [...beyond, ...lessonRows, ...earlierGaps.problems, ...sectionsChecked, ...toolProbes].map((p) => p.message).concat(rewrite).join('\n');
-    return { kind: 'refuse-sloppy', found: detectedSloppy('grill', { beyond, lessonRows, earlierGaps: earlierGaps.problems, format, sectionsChecked, toolProbes }), message };
+  if (beyond.length || lessonRows.length || earlierGaps.problems.length || sectionsChecked.length || toolProbes.length || format.length || clearItems.length) {
+    const message = [...beyond, ...lessonRows, ...earlierGaps.problems, ...sectionsChecked, ...toolProbes, ...clearItems].map((p) => p.message).concat(rewrite).join('\n');
+    return { kind: 'refuse-sloppy', found: detectedSloppy('grill', { beyond, lessonRows, earlierGaps: earlierGaps.problems, format, sectionsChecked, toolProbes, clearItems }), message };
   }
   return {
     kind: 'record', grill, open: earlierGaps.open,

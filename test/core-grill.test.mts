@@ -17,6 +17,7 @@ import {
   missingLessonRows,
   missingProbesBeyond,
   missingSectionsChecked,
+  openItemsOnClear,
   parseGrill,
   renderBrief,
   renderEvidence,
@@ -1299,4 +1300,39 @@ test('agent eval set: reviewFindingDetails shares the findings walk (#158 AC17)'
   const fencedWhere = reviewWith((l) => l.splice(8, 0, '```', '- **Where:** factory/lib/core.mts:1', '```'));
   assert.deepEqual(firstOf(reviewFindingDetails(fencedWhere)).citations, [{ path: 'factory/bin/job.mjs', from: 110, to: 112 }]);
   assert.ok(firstOf(reviewFindingDetails(fencedWhere)).text.includes('factory/lib/core.mts:1'));
+});
+
+// ---------------------------------------------------------------- A clear spec check lists no question or gap (#636)
+
+const OIC_SECTIONS = '## Sections checked\n| Section | Checked | Raised |\n|---|---|---|\n| ## Plan | steps 1 to 4 | none |\n';
+const OIC = (questions = 'None.', gaps = 'None.'): string => ['# Spec check, round 1: CLEAR', '', '## Verdict', 'No gaps.', '', OIC_SECTIONS,
+  '## Questions for a human', questions, '', '## Gaps the spec writer should close', gaps, ''].join('\n');
+const OIC_Q = '1. **Which row comes first?**\n   - Recommended: the oldest.\n   - Needs a human: no';
+const OIC_G = '- **Gap:** what an empty list returns.\n  **Answer:** return null.\n  **Needs a human:** no';
+const OIC_HOW = 'Record --result revise (or ask, when a question needs a human), or write a bare None. under both headings.';
+
+test('openItemsOnClear: a clear file listing a question or gap is refused with its sections and counts (#636)', () => {
+  assert.deepEqual(openItemsOnClear({ text: OIC(), file: 'grill-1.md', result: 'clear' }), []);
+  for (const result of ['revise', 'ask']) assert.deepEqual(openItemsOnClear({ text: OIC(OIC_Q, OIC_G), file: 'grill-1.md', result }), []);
+  assert.deepEqual(openItemsOnClear({ text: OIC('None.', OIC_G), file: 'grill-1.md', result: 'clear' }), [{
+    rule: 'clear-items-listed', message: `grill-1.md has --result clear but lists 1 gap under "## Gaps the spec writer should close". ${OIC_HOW}`,
+  }]);
+  assert.deepEqual(openItemsOnClear({ text: OIC(OIC_Q, 'None.'), file: 'grill-1.md', result: 'clear' }), [{
+    rule: 'clear-items-listed', message: `grill-1.md has --result clear but lists 1 question under "## Questions for a human". ${OIC_HOW}`,
+  }]);
+  assert.deepEqual(openItemsOnClear({ text: OIC(`${OIC_Q}\n2. **Which row is last?**\n   - Recommended: the newest.\n   - Needs a human: no`, OIC_G), result: 'clear' }), [{
+    rule: 'clear-items-listed', message: `the spec check file has --result clear but lists 2 questions under "## Questions for a human" and 1 gap under "## Gaps the spec writer should close". ${OIC_HOW}`,
+  }]);
+});
+
+test('openItemsOnClear never throws: any argument, and a throwing getter refuses nothing (#636)', () => {
+  const throwing = () => { throw new Error('x'); };
+  for (const arg of [null, undefined, 'x', [], {}, { text: 5 }, { result: 'clear', text: 5 }, { result: 'clear', text: OIC(), file: 5 }]) assert.deepEqual(openItemsOnClear(arg), [], String(arg));
+  assert.deepEqual(openItemsOnClear({ get result() { return throwing(); }, text: OIC(OIC_G) }), []);
+  assert.deepEqual(openItemsOnClear({ result: 'clear', get text() { return throwing(); }, file: 'grill-1.md' }), []);
+  assert.deepEqual(openItemsOnClear({ result: 'clear', text: OIC(OIC_G), get file() { return throwing(); } }).map((p) => p.rule), ['clear-items-listed']);
+});
+
+test('openItemsOnClear is an anchor in probes.anchors (#636)', () => {
+  assert.equal(DEFAULT_CONFIG.probes.anchors.filter((a) => a === 'openItemsOnClear').length, 1);
 });

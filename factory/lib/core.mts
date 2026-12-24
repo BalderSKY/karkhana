@@ -458,6 +458,7 @@ export {
   earlierGrillItems,
   missingLessonRows,
   missingSectionsChecked,
+  openItemsOnClear,
   renderBuilderGaps,
   renderEvidence,
   restatedSettledItems,

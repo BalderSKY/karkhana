@@ -71,6 +71,7 @@ import {
   missingTestPlan,
   missingToolProbes,
   mutationPlan,
+  openItemsOnClear,
   parseGrill,
   readLessonSet,
   readTestResults,
@@ -313,6 +314,10 @@ export function evaluate(fixture: Fixture, cfg: Config = BENCH_CONFIG): Evaluati
     if (typeof fixture.grill === 'string') {
       signals.push(...missingSectionsChecked({ text: fixture.grill, file: 'grill-1.md' }).map((): Signal => ({ probe: 'grill', outcome: 'block', rule: 'sections-unchecked' })));
     }
+    // A clear result that still lists a question or gap (#636): `grill` refuses it unless it records revise or ask.
+    if (typeof fixture.grill === 'string') {
+      signals.push(...openItemsOnClear({ text: fixture.grill, file: 'grill-1.md', result: fixture.grillResult ?? 'revise' }).map((): Signal => ({ probe: 'grill', outcome: 'block', rule: 'clear-items-listed' })));
+    }
     // A no-answer Tool probes row (#508): `grill` refuses the file, for every result, unless it asks a person or cites what answers it.
     if (typeof fixture.grill === 'string' && typeof fixture.spec === 'string') {
       const noteIds = Array.isArray(fixture.noteIds) ? fixture.noteIds : null;
@@ -342,7 +347,7 @@ export function evaluate(fixture: Fixture, cfg: Config = BENCH_CONFIG): Evaluati
       } else signals.push(...unanswered(fixture.memory, 'lesson-unanswered'));
     }
     // The spec check's auto-answer: each reason the factory would not accept the recommendations itself.
-    if (fixture.grill !== undefined) for (const h of afterGrill(job, 'ask', cfg, parseGrill(fixture.grill), [], fixture.files ?? files).held ?? []) signals.push({ probe: 'grill', outcome: 'human', rule: 'auto-answer-held' });
+    if (fixture.grill !== undefined && fixture.grillResult !== 'clear') for (const h of afterGrill(job, 'ask', cfg, parseGrill(fixture.grill), [], fixture.files ?? files).held ?? []) signals.push({ probe: 'grill', outcome: 'human', rule: 'auto-answer-held' });
     // A fixture's `approval` is the project's own approval config, over the bench's.
     const ownApproval = fixture.approval === undefined ? cfg : merged(cfg, { approval: fixture.approval });
     // A fixture's `growth` and `repoLines` (#510): the project's size budget and the line count of the tree at the gated head.
@@ -448,6 +453,7 @@ export function evaluate(fixture: Fixture, cfg: Config = BENCH_CONFIG): Evaluati
         const answers = earlierGapAnswers({ text: grill, file: `grill-${round}.md`, result, earlier: earlierGrillItems(runJob, texts) });
         if (answers.problems.length) { signals.push({ probe: 'grill', outcome: 'block', rule: 'earlier-gaps' }); break; }
         if (missingSectionsChecked({ text: grill, file: `grill-${round}.md` }).length) { signals.push({ probe: 'grill', outcome: 'block', rule: 'sections-unchecked' }); break; }
+        if (openItemsOnClear({ text: grill, file: `grill-${round}.md`, result }).length) { signals.push({ probe: 'grill', outcome: 'block', rule: 'clear-items-listed' }); break; }
         texts[round] = grill;
         specs[round] = spec;
         if (result === 'revise' || result === 'ask') {

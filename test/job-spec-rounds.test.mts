@@ -10,6 +10,7 @@ import {
   specSubstance,
 } from '../factory/lib/core.mts';
 import {
+  CLEAR_GRILL,
   CRITERIA,
   PROBED_SPEC,
   PROBES_BEYOND,
@@ -65,6 +66,7 @@ test('loop brake: grill refuses a revise or ask file with an item marked Repeats
     }
     const twoFormat = [['grill-refused', 'format'], ['grill-refused', 'format']];
     assert.deepEqual(refusals(dir), twoFormat);
+    r.jobFile(id, 'grill-1.md', CLEAR_GRILL);
     assert.equal(r.job('grill', id, '--result', 'clear').code, 0, 'a clear file is never read for markers');
     assert.deepEqual(refusals(dir), twoFormat, 'an accepted grill adds nothing');
     const unmarked = toBuild(r, 'No marker', undefined, 'feature');
@@ -298,15 +300,15 @@ test('earlier gaps: grill refuses a round-2 file that leaves an earlier item una
     assert.equal(r.job('spec-done', id).code, 0);
     const dir = join(r.root, 'factory', 'jobs', id);
     const before = readFileSync(join(dir, 'job.json'), 'utf8');
-    r.jobFile(id, 'grill-2.md', markedGrill());
-    for (const result of ['revise', 'clear']) {
+    for (const [result, text] of [['revise', markedGrill()], ['clear', CLEAR_GRILL]] as const) {
+      r.jobFile(id, 'grill-2.md', text);
       const out = r.job('grill', id, '--result', result);
       assert.equal(out.code, 1, result);
       assert.ok(out.out.includes('grill-2.md has no row for G1.1 in its "## Earlier gaps" table'), out.out);
     }
     assert.deepEqual(unrecorded(dir), unrecorded(before), 'job.json is untouched but for the record');
     assert.equal(existsSync(join(dir, 'spec-2.md')), false, 'no snapshot for a refused file');
-    r.jobFile(id, 'grill-2.md', `${markedGrill()}${earlierTable('| G1.1 | no | |')}`);
+    r.jobFile(id, 'grill-2.md', `${CLEAR_GRILL}${earlierTable('| G1.1 | no | |')}`);
     const cleared = r.job('grill', id, '--result', 'clear');
     assert.equal(cleared.code, 1);
     assert.ok(cleared.out.includes('grill-2.md says G1.1 is not closed, but the result is clear.'), cleared.out);
@@ -317,7 +319,7 @@ test('earlier gaps: grill refuses a round-2 file that leaves an earlier item una
     assert.ok(at('no row for G1.1') >= 0 && at('no row for G1.1') < at('is not in the format the factory reads'), both.out);
     const four = [['grill-refused', 'earlier gaps'], ['grill-refused', 'earlier gaps'], ['grill-refused', 'earlier gaps'], ['grill-refused', 'earlier gaps, format']];
     assert.deepEqual(refusals(dir), four);
-    r.jobFile(id, 'grill-2.md', `${markedGrill()}${earlierTable('| g1.1 | yes | Revision 2 line |')}`);
+    r.jobFile(id, 'grill-2.md', `${CLEAR_GRILL}${earlierTable('| g1.1 | yes | Revision 2 line |')}`);
     const accepted = r.job('grill', id, '--result', 'clear');
     assert.equal(accepted.code, 0, accepted.out);
     assert.notEqual(r.state(id).stage, 'grill');
@@ -403,7 +405,7 @@ test('spec scope: the round-2 grill and full briefs list the changed sections, a
     assert.deepEqual(r.job('brief', id, '--role', 'grill'), { code: 0, out: `${jobText(r, id, 'brief-grill.md')}\n` });
     assert.deepEqual(r.job('brief', id), { code: 0, out: `${jobText(r, id, 'brief.md')}\n` });
 
-    r.jobFile(id, 'grill-2.md', withEarlier(r, id, markedGrill()));
+    r.jobFile(id, 'grill-2.md', withEarlier(r, id, CLEAR_GRILL));
     assert.equal(r.job('grill', id, '--result', 'clear').code, 0);
     assert.notEqual(r.state(id).stage, 'grill');
     for (const name of BRIEF_FILES) assert.equal(hasScope(jobText(r, id, name)), false, `after round 2: ${name}`);

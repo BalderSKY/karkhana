@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { HistoryEntry } from '../factory/lib/core/types.mts';
 import {
+  CLEAR_GRILL,
   READABLE_GRILL,
   markedGrill,
 } from './job-fixtures.mts';
@@ -20,6 +21,25 @@ import {
   withEarlier,
 } from './job-harness.mts';
 import type { Repo } from './job-harness.mts';
+
+test('spec check: a clear result that still lists a gap is refused as sloppy work (#636)', () => {
+  const r = makeRepo();
+  try {
+    const id = toBuild(r, 'Clear with a gap', undefined, 'feature');
+    assert.equal(r.job('spec-done', id).code, 0);
+    r.jobFile(id, 'grill-1.md', READABLE_GRILL);
+    const refused = r.job('grill', id, '--result', 'clear');
+    assert.equal(refused.code, 1, refused.out);
+    assert.match(refused.out, /ERROR: grill-1\.md has --result clear but lists 1 gap under "## Gaps the spec writer should close"\. Record --result revise \(or ask, when a question needs a human\), or write a bare None\. under both headings\./);
+    assert.deepEqual([r.state(id).stage, r.state(id).specRound], ['grill', 1]);
+    assert.deepEqual(sloppyOf(r, id), [['grill-refused', 'grill', 1, 'clear items']]);
+
+    r.jobFile(id, 'grill-1.md', CLEAR_GRILL);
+    const passed = r.job('grill', id, '--result', 'clear');
+    assert.equal(passed.code, 0, passed.out);
+    assert.notEqual(r.state(id).stage, 'grill');
+  } finally { r.cleanup(); }
+});
 
 test('spec check: gaps the builder can close go to build in builder-gaps.md, with no spec round (#399)', () => {
   const r = makeRepo();

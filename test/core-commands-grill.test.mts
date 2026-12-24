@@ -28,6 +28,10 @@ const GAP = '- **Gap:** what an empty list returns.\n  **Answer:** return null.\
 /** A readable spec check file with one gap (`gap` replaces it). */
 const grillText = (gap = GAP, sections = SECTIONS) => `# Spec check, round 1: REVISE\n\n## Verdict\nOne gap.\n\n${sections}## Questions for a human\nNone.\n\n## Gaps the spec writer should close\n${gap}`;
 const TEXT = grillText();
+const CLEAR = `# Spec check, round 1: CLEAR\n\n## Verdict\nNo gaps.\n\n${SECTIONS}## Questions for a human\nNone.\n\n## Gaps the spec writer should close\nNone.\n`;
+const QUESTION = '1. **Which row comes first?**\n   - Recommended: the oldest.\n   - Needs a human: no\n';
+const ASK_ONLY = CLEAR.replace('## Questions for a human\nNone.', `## Questions for a human\n${QUESTION}`);
+const BOTH = ASK_ONLY.replace('## Gaps the spec writer should close\nNone.', `## Gaps the spec writer should close\n${GAP}`);
 const HUMAN = grillText(GAP.replace('**Needs a human:** no', '**Needs a human:** yes, scope'));
 const BUILDER = grillText(GAP.replace('**Needs a human:** no', '**Needs a human:** no\n  **Builder can close:** yes'));
 const SPEC = '# Spec\n\n## Acceptance criteria\n- [ ] AC1: the file exists.\n';
@@ -90,7 +94,7 @@ test('decideGrillCheck accepts a readable file: the spec snapshot, the open item
   assert.deepEqual(d.grill, parseGrill(TEXT));
   assert.deepEqual(d.settled, [1, 2, 3], 'each settled round below specRound, once, in the order listed');
   assert.deepEqual(checked(j, { result: 'ask' }).settled, [1, 2, 3]);
-  assert.equal(checked(j, { result: 'clear' }).settled, null, 'a clear check counts no restated items');
+  assert.equal(checked(j, { result: 'clear', text: CLEAR }).settled, null, 'a clear check counts no restated items');
   assert.deepEqual(checked(job({ settledSpecRounds: 'x' })).settled, []);
   assert.deepEqual(checked(job()).settled, [], 'no settled rounds: none read');
 });
@@ -114,7 +118,24 @@ test('decideGrillCheck refuses an unreadable revise or ask file with the rewrite
     if (d.kind !== 'refuse-sloppy') return;
     assert.match(d.message, /^grill-1\.md is not in the format the factory reads \(see "Output" in \.claude\/agents\/factory-grill\.md\)\. Rewrite it; it has:\n- /);
   }
-  assert.equal(checked(job(), { result: 'clear', text }).kind, 'record');
+  assert.equal(checked(job(), { result: 'clear', text: `${CLEAR}\n## Claims checked\nAccepted limit, not a gap: old jobs keep their files.\n` }).kind, 'record');
+});
+
+test('decideGrillCheck refuses a clear file that lists a question or gap, as sloppy work (#636)', () => {
+  for (const [label, text, expected] of [
+    ['gap', TEXT, /lists 1 gap under "## Gaps the spec writer should close"/],
+    ['question', ASK_ONLY, /lists 1 question under "## Questions for a human"/],
+    ['both', BOTH, /lists 1 question under "## Questions for a human" and 1 gap under "## Gaps the spec writer should close"/],
+  ] as const) {
+    const d = decideGrillCheck(job(), checkInput(job(), { result: 'clear', text }));
+    assert.equal(d.kind, 'refuse-sloppy', label);
+    if (d.kind !== 'refuse-sloppy') continue;
+    assert.match(d.message, /has --result clear but lists/);
+    assert.match(d.message, expected);
+    assert.match(d.message, /Record --result revise \(or ask, when a question needs a human\), or write a bare None\. under both headings\./);
+    assert.deepEqual(d.found, [{ kind: 'grill-refused', detail: 'clear items' }]);
+  }
+  assert.equal(checked(job(), { result: 'clear', text: CLEAR }).kind, 'record', 'a clear file with None. stays clean');
 });
 
 test('decideGrillDesignCopy copies design.md only when it was read (#588)', () => {
@@ -142,7 +163,7 @@ function outcome(j: CommandJob, more: Partial<GrillOutcomeInput> = {}, text = TE
 }
 
 test('decideGrillOutcome: a clear spec records its round and is accepted, with no mistake and no stall record (#588)', () => {
-  const d = outcome(job({ specCheckRounds: [{ round: 0 }] }), { result: 'clear' });
+  const d = outcome(job({ specCheckRounds: [{ round: 0 }] }), { result: 'clear' }, CLEAR);
   assert.deepEqual(d, {
     remove: 'builder-gaps.md',
     specCheckRounds: [{ round: 0 }, { round: 1, result: 'clear', questions: 0, gaps: 0, reopened: 0, at: '2026-12-22T10:00:00.000Z' }],
@@ -152,11 +173,11 @@ test('decideGrillOutcome: a clear spec records its round and is accepted, with n
 });
 
 test('decideGrillOutcome: a clear spec whose Boundary probes fail gets a probes file, and another spec round, then a stop (#588)', () => {
-  const d = outcome(job(), { result: 'clear', spec: UNPROBED });
+  const d = outcome(job(), { result: 'clear', spec: UNPROBED }, CLEAR);
   assert.ok(d.probes && d.probes.problems.length > 0);
   assert.equal(d.mistake, null);
   assert.deepEqual(d.route, { kind: 'spec', specRound: 2 });
-  const last = outcome(job({ specRound: 2 }), { result: 'clear', spec: UNPROBED });
+  const last = outcome(job({ specRound: 2 }), { result: 'clear', spec: UNPROBED }, CLEAR);
   assert.equal(last.route.kind, 'stop');
   assert.ok(last.probes);
   // The same failing probes on revise make no probes file: only a clear check writes one.

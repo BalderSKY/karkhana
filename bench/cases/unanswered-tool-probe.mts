@@ -16,9 +16,10 @@ const code = d('src/export.js', { add: ["export const toCsv = (rows) => rows.map
 const test = d('test/export.test.js', { status: 'A', add: ["test('exports csv', () => assert.equal(toCsv([[1, 2]]), '1,2'));"] });
 const QUESTION = ['1. **Does mermaid accept a semicolon after a node?** Run `node test/tools/mermaid-oracle.mjs --file probes.md` where mermaid can be downloaded.',
   '   - Recommended: Keep the semicolons.', '   - Needs a human: yes, the oracle could not run here'].join(LF);
+const GAP = ['- **Gap:** what an empty list returns.', '  **Answer:** edit `src/export.js` to return early.', '  **Repeats:** no', '  **Needs a human:** no'];
 const grill = ({ result = 'REVISE', question = 'None.', claims = 'The spec\'s claim about `src/export.js` holds.' } = {}) => [
   `# Spec check, round 1: ${result}`, '', '## Verdict', 'One gap, settled by the code.', '', SECTIONS_CHECKED, '## Questions for a human', question, '',
-  '## Gaps the spec writer should close', '- **Gap:** what an empty list returns.', '  **Answer:** edit `src/export.js` to return early.', '  **Repeats:** no', '  **Needs a human:** no', '',
+  '## Gaps the spec writer should close', ...(result === 'CLEAR' ? ['None.'] : GAP), '',
   '## Claims checked', claims, ''].join(LF);
 const fx = (text: string, extra: FixtureExtra = {}): Fixture => f(code, test, { spec: SPEC, build, grill: text, files: ['src/export.js', 'test/export.test.js'], ...extra });
 

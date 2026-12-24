@@ -9,6 +9,7 @@ import { FX_PACK, FX_SPEC, FX_SRC } from './context-pack-fixtures.mts';
 import {
   CRITERIA,
   PROBED_SPEC,
+  CLEAR_GRILL,
   PROBES_BEYOND,
   READABLE_GRILL,
   SECTIONS_CHECKED,
@@ -153,6 +154,7 @@ test('spec check: grill refuses a revise or ask file the factory cannot read, an
     }
     const twoFormat = [['grill-refused', 'format'], ['grill-refused', 'format']];
     assert.deepEqual(refusals(dir), twoFormat);
+    r.jobFile(id, 'grill-1.md', CLEAR_GRILL.replace('The claim about `src/app.js` holds.', UNREADABLE_CLAIM));
     assert.match(r.job('grill', id, '--result', 'clear').out, /Spec check passed/, 'a clear file is not read');
     assert.deepEqual(refusals(dir), twoFormat, 'an accepted grill adds nothing');
 

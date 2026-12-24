@@ -315,6 +315,7 @@ const CONVERTED = [
   'bench/cases/check-reuse.mts',
   'bench/cases/check-swap.mts',
   'bench/cases/citation.mts',
+  'bench/cases/clear-with-items.mts',
   'bench/cases/copied-code.mts',
   'bench/cases/credential.mts',
   'bench/cases/criterion-tests.mts',

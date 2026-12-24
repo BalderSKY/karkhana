@@ -141,6 +141,7 @@ const REFUSAL_CASES: RefusalCase[] = [
   ['E9.12 AC5 sections checked empty', 'grill', { sectionsChecked: [] }, []],
   ['#508 tool probes', 'grill', { toolProbes: [P] }, [{ kind: 'grill-refused', detail: 'tool probes' }]],
   ['#508 sections checked and tool probes', 'grill', { sectionsChecked: [P], toolProbes: [P] }, [{ kind: 'grill-refused', detail: 'sections checked, tool probes' }]],
+  ['#636 clear items', 'grill', { clearItems: [P] }, [{ kind: 'grill-refused', detail: 'clear items' }]],
   ['AC11 earlier gaps a string', 'grill', { earlierGaps: 'x' }, []],
   ['AC11 earlier gaps an object', 'grill', { earlierGaps: {} }, []],
   ['AC11 missing wins over earlier gaps', 'grill', { missing: true, specRound: 2, earlierGaps: [P] }, [{ kind: 'grill-missing', detail: 'spec round 2' }]],

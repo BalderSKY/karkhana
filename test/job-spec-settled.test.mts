@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  CLEAR_GRILL,
   PROBED_SPEC,
   READABLE_GRILL,
   SECTIONS_CHECKED,
@@ -36,6 +37,8 @@ const RS_GRILL_1 = ['# Spec check, round 1: ASK', '', '## Verdict', 'One questio
 const RS_Q_ITEM_2 = [`1. **${RS_Q}**`, ...RS_Q_LINES, '   - Repeats: no', '   - Needs a human: yes, scope'].join('\n');
 const RS_GRILL_2 = ['# Spec check, round 2: ASK', '', '## Verdict', 'Checked again.', '', SECTIONS_CHECKED, '## Questions for a human', RS_Q_ITEM_2, '',
   '## Gaps the spec writer should close', ...RS_GAP, '', ...RS_CLAIMS].join('\n');
+const RS_CLEAR_2 = ['# Spec check, round 2: CLEAR', '', '## Verdict', 'Clean.', '', SECTIONS_CHECKED, '## Questions for a human', 'None.', '',
+  '## Gaps the spec writer should close', 'None.', '', '## Earlier gaps', '| Gap | Closed | Where |', '|---|---|---|', '| Q1.1 | yes | Revision line |', '| G1.1 | yes | Revision line |', '', '## Claims checked', 'The claim about `src/app.js` holds.', ''].join('\n');
 const settledOf = (r: Repo, id: string) => present(r.state(id).settledSpecRounds).map(({ round, how, at }) => [round, how, typeof at]);
 
 // Round 1 asks a human (GRILL_1), and the job waits for answers.
@@ -79,8 +82,8 @@ test('grill refuses a spec check file without a Sections checked table, for ever
     assert.equal(r.job('spec-done', id).code, 0);
     const dir = join(r.root, 'factory', 'jobs', id);
     const before = unrecorded(dir);
-    r.jobFile(id, 'grill-1.md', NO_TABLE);
-    for (const result of ['clear', 'revise', 'ask']) {
+    for (const [result, text] of [['clear', CLEAR_GRILL.replace(SECTIONS_CHECKED, '')], ['revise', NO_TABLE], ['ask', NO_TABLE]] as const) {
+      r.jobFile(id, 'grill-1.md', text);
       const out = r.job('grill', id, '--result', result);
       assert.deepEqual([out.code, r.state(id).stage], [1, 'grill'], result);
       assert.ok(out.out.includes('grill-1.md has no "## Sections checked" table outside a code block or HTML comment.'), out.out);
@@ -167,7 +170,7 @@ test('a question a human answered and the spec check raises again is counted as 
     assert.deepEqual([sloppyWork.byKind, sloppyWork.byStage.grill], [{ 'grill-reasked': 1 }, { occurrences: 1, visits: 2, rate: 0.5 }]);
     const clear = rsAsked(r, 'Answered question, clear');
     assert.equal(r.job('feedback', clear, 'Return null.').code, 0);
-    assert.equal(rsRound2(r, clear, RS_GRILL_2, 'clear').code, 0);
+    assert.equal(rsRound2(r, clear, RS_CLEAR_2, 'clear').code, 0);
     assert.deepEqual(sloppyOf(r, clear), [], 'a clear spec check runs no detector');
   } finally { r.cleanup(); }
 });

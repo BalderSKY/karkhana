@@ -17,6 +17,7 @@ import { dig, isPlain, lookup } from '../factory/lib/core/values.mts';
 import type { GateCheck, HistoryEntry, Job, JobVerdict, LastGate } from '../factory/lib/core/types.mts';
 import {
   BUILD_NOTE,
+  CLEAR_GRILL,
   CRITERIA,
   FT1,
   HUMAN_GRILL,
@@ -302,7 +303,7 @@ export function specDone(r: Repo, id: string, result = 'clear') {
   let out: CommandResult = { code: null, out: '' };
   if (r.state(id).stage === 'spec') { reviseSpec(r, id); out = r.job('spec-done', id); assert.equal(out.code, 0); }
   if (r.state(id).stage !== 'grill') return out;
-  r.jobFile(id, `grill-${r.state(id).specRound}.md`, withEarlier(r, id, HUMAN_GRILL));
+  r.jobFile(id, `grill-${r.state(id).specRound}.md`, withEarlier(r, id, result === 'clear' ? CLEAR_GRILL : HUMAN_GRILL));
   return r.job('grill', id, '--result', result, '--summary', 'checked');
 }
 

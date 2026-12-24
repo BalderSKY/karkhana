@@ -4,9 +4,10 @@ import type { BenchCase, Fixture, FixtureExtra } from '../fixture.mts';
 // Issue #222 (E9.12): `grill` refuses a spec check file, clear included, without a readable "## Sections checked"
 // table of the spec sections the round read. Every grill here is unasked-question.mjs's clean shape, so only that check fires.
 const table = (...rows: string[]): string => ['## Sections checked', '| Section | Checked | Raised |', '|---|---|---|', ...rows, ''].join('\n');
+const GAP = ['- **Gap:** what an empty list returns.', '  **Answer:** edit `src/app.js` to return early.', '  **Needs a human:** no'];
 const grill = ({ result = 'REVISE', sections = '' } = {}) => [
   `# Spec check, round 1: ${result}`, '', '## Verdict', 'One gap, settled by the code.', '', ...(sections ? [sections, ''] : []), '## Questions for a human', 'None.', '',
-  '## Gaps the spec writer should close', '- **Gap:** what an empty list returns.', '  **Answer:** edit `src/app.js` to return early.', '  **Needs a human:** no', '',
+  '## Gaps the spec writer should close', ...(result === 'CLEAR' ? ['None.'] : GAP), '',
   '## Claims checked', 'The spec\'s claim about `src/app.js` holds.', ''].join('\n');
 const code = d('src/app.js', { add: ['export const first = (xs) => (xs.length ? xs[0] : null);'] });
 const files = ['src/app.js'];

@@ -6,6 +6,7 @@ import { TABLE_REASONS, namesSomething, probe } from '../spec/index.mts';
 import { LESSON_RESULTS } from '../context/index.mts';
 import { isOneOf, isPlain } from '../values.mts';
 import { letters } from '../markdown.mts';
+import { parseGrill } from '../grill-file.mts';
 import { NEW_PROBE, probeKey, sectionTable, sectionTableRows } from '../tables.mts';
 import type { Probe } from '../spec/index.mts';
 import type { TableRow } from '../tables.mts';
@@ -51,6 +52,34 @@ export function missingLessonRows(arg: unknown): Probe[] {
 
 const SPEC_CHECK_FILE = 'the spec check file';
 const SECTIONS_HOW = 'Write it as | Section | Checked | Raised |, then |---|---|---|, then one row per spec section this round read (step 11 of .claude/agents/factory-grill.md).';
+
+/**
+ * What stops job.mjs grill from recording grill-<n>.md as clear when the file still lists an item under
+ * "## Questions for a human" or "## Gaps the spec writer should close": one `{ rule, message }` problem naming the
+ * heading and count of each kind of item listed, [] when the result is not clear or no item is listed. Pure; never
+ * throws; takes its argument whole.
+ * arg: { text, file, result: 'clear' | 'revise' | 'ask' }
+ */
+export function openItemsOnClear(arg: unknown): Probe[] {
+  try {
+    if (!isPlain(arg) || arg.result !== 'clear') return [];
+    const read = (key: 'file' | 'text'): unknown => { try { return arg[key]; } catch { return undefined; } };
+    const name = read('file');
+    const file = typeof name === 'string' ? name : SPEC_CHECK_FILE;
+    const body = read('text');
+    const grill = parseGrill(typeof body === 'string' ? body : '');
+    const questions = grill.items.filter((it) => it.section === 'question').length;
+    const gaps = grill.items.filter((it) => it.section === 'gap').length;
+    if (!questions && !gaps) return [];
+    const listed = [
+      ...(questions ? [`${questions} question${questions === 1 ? '' : 's'} under "## Questions for a human"`] : []),
+      ...(gaps ? [`${gaps} gap${gaps === 1 ? '' : 's'} under "## Gaps the spec writer should close"`] : []),
+    ].join(' and ');
+    return [probe('clear-items-listed', `${file} has --result clear but lists ${listed}. Record --result revise (or ask, when a question needs a human), or write a bare None. under both headings.`)];
+  } catch {
+    return [];
+  }
+}
 
 /**
  * What keeps job.mjs grill from accepting grill-<n>.md for want of a readable "## Sections checked" table, for every
